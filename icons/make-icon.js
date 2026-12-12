@@ -3,7 +3,7 @@ function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 21474836
 const r = rng(4242);
 const BASE = 772;
 // maple leaf path (unit ~ 200 wide, centered at 0,0)
-const LEAF = "M0 -100 L14 -66 L34 -78 L28 -30 L58 -60 L64 -44 L94 -50 L84 -18 L100 -10 L54 26 L62 50 L12 42 L6 92 L-6 92 L-12 42 L-62 50 L-54 26 L-100 -10 L-84 -18 L-94 -50 L-64 -44 L-58 -60 L-28 -30 L-34 -78 L-14 -66 Z";
+const LEAF = "m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z";  // Canadian flag maple leaf
 function layer(color, minH, maxH, minW, maxW, windows, skip, seed){
   const rr = rng(seed); let s = '', x = -10;
   while (x < 1034) {
@@ -24,7 +24,7 @@ function layer(color, minH, maxH, minW, maxW, windows, skip, seed){
 }
 const far  = layer('#4C8282', 150, 250, 36, 62, 0.93, [], 11);
 const mid  = layer('#33696D', 90, 200, 40, 70, 0.86, [[376,446]], 23);
-const near = layer('#1F4F56', 40, 120, 44, 78, 0.72, [[370,452],[586,812]], 37);
+const near = layer('#1F4F56', 40, 120, 44, 78, 0.72, [[370,452],[566,836]], 37);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  <defs>
@@ -36,7 +36,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  <rect width="1024" height="1024" fill="url(#sky)"/>
  <circle cx="752" cy="246" r="260" fill="url(#glow)"/>
  <circle cx="752" cy="246" r="104" fill="#E39C76"/>
- <path d="${LEAF}" transform="translate(752 240) scale(.56)" fill="#F6D9BF" opacity=".9"/>
+ <path d="${LEAF}" transform="translate(752 245.5) scale(.034)" fill="#F8E2CB"/>
  <path d="M-20 660 L110 470 L180 540 L320 330 L470 520 L600 400 L680 470 L830 330 L960 500 L1044 440 L1044 800 L-20 800 Z" fill="url(#mback)"/>
  <path d="M320 330 L374 396 L352 390 L336 412 L316 386 L292 408 L268 392 Z M600 400 L644 450 L624 444 L610 462 L592 444 L576 456 L560 444 Z M830 330 L880 384 L858 378 L844 396 L826 378 L808 392 L792 378 Z M110 470 L150 524 L130 518 L114 534 L98 518 L80 526 Z" fill="#FBF6EC"/>
  <path d="M-20 680 L80 590 L190 640 L300 560 L420 640 L520 590 L620 650 L730 575 L850 650 L950 590 L1044 630 L1044 800 L-20 800 Z" fill="#7BA39B"/>
@@ -53,16 +53,18 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  </g>
  <rect x="378" y="452" width="64" height="5" fill="#F4D7A8" opacity=".9"/>
  ${near}
- <!-- Saddledome -->
- <path d="M592 ${BASE} V734 C596 704 610 692 626 690 C684 722 714 722 772 690 C788 692 802 704 806 734 V${BASE} Z" fill="#1F4F56"/>
- <path d="M592 736 C596 704 610 692 626 690 C684 722 714 722 772 690 C788 692 802 704 806 736 C740 752 660 752 592 736 Z" fill="#2E6468"/>
- <path d="M594 732 C598 704 610 692 626 690 C684 722 714 722 772 690 C788 692 802 704 804 732" fill="none" stroke="#EFE3D0" stroke-width="9" stroke-linejoin="round"/>
- <g stroke="#3D7477" stroke-width="3"><path d="M630 712 V770 M664 724 V770 M699 728 V770 M734 724 V770 M768 712 V770"/></g>
- <g fill="#F4D7A8" opacity=".85"><rect x="606" y="748" width="186" height="5"/></g>
+ <!-- Saddledome: saddle roof high at both tips, dipping in the middle, over a glass band and podium -->
+ <path d="M584 ${BASE} V752 H816 V${BASE} Z" fill="#1F4F56"/>
+ <path d="M590 752 V700 C650 734 752 732 810 692 V752 Z" fill="#2B6267"/>
+ <g fill="#F4D7A8" opacity=".75"><path d="M606 740 C664 752 736 752 794 736 V744 C736 758 664 758 606 748 Z"/></g>
+ <g stroke="#1F4F56" stroke-width="5"><path d="M624 718 L620 756 M660 727 V758 M700 729 V758 M740 727 V758 M778 716 L782 756"/></g>
+ <path d="M572 676 L612 752 H598 Z M828 664 L788 752 H802 Z" fill="#1F4F56"/>
+ <path d="M566 672 C640 700 760 698 834 660 C770 716 636 722 566 672 Z" fill="#EFE3D0"/>
+ <path d="M566 672 C636 722 770 716 834 660 L834 672 C772 734 632 740 566 684 Z" fill="#17424A"/>
  <!-- shoreline + water -->
  <rect x="-10" y="766" width="1044" height="14" rx="7" fill="#17424A"/>
  <rect x="0" y="780" width="1024" height="244" fill="url(#water)"/>
- <g opacity=".14" fill="#17424A"><path d="M394 780 L426 780 L418 990 L402 990 Z"/><path d="M592 780 H806 V820 C760 834 640 834 592 820 Z"/></g>
+ <g opacity=".14" fill="#17424A"><path d="M394 780 L426 780 L418 990 L402 990 Z"/><path d="M584 780 H816 V816 C760 828 640 828 584 816 Z"/></g>
  <g stroke="#FBF4E8" stroke-width="8" stroke-linecap="round" opacity=".85">
   <path d="M70 830 H200 M420 818 H560 M640 836 H760 M880 826 H970 M120 980 H250 M450 990 H590 M760 984 H880"/>
  </g>
