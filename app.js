@@ -433,7 +433,7 @@ function rowCard(s, small) {
 }
 
 function heading(text, opts = {}) {
-  return h("div", { class: "sec-head" + (opts.accent ? " accent" : "") + (opts.teal ? " teal" : "") },
+  return h("div", { class: "sec-head" + (opts.accent ? " accent" : "") },
     h("h2", {}, text, opts.link ? icon("chev", "ico chev") : null),
     opts.sub ? h("p", { class: "sub" }, opts.sub) : null);
 }
@@ -582,7 +582,7 @@ function catchupBlock(day, all) {
   if (!items.length) {
     return h("div", { class: "caught-up" }, icon("check", "ico tiny"), `You're caught up: you've opened every story from ${span}.`);
   }
-  const box = h("div", {}, heading("Catch Up", { teal: true, sub: `Stories from ${span} you haven't opened, top stories first.` }));
+  const box = h("div", {}, heading("Catch Up", { accent: true, sub: `Stories from ${span} you haven't opened, top stories first.` }));
   const list = h("div", { class: "more-list" });
   const first = all ? items.length : 5;
   items.slice(0, first).forEach((s) => list.append(rowCard(s, true)));

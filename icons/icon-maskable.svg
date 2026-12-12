@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2C30"/><stop offset="1" stop-color="#131315"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5446"/><stop offset="1" stop-color="#D8261C"/></linearGradient>
+  <clipPath id="leaf"><path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z" transform="translate(512 470) scale(0.19851)" fill="#000"/></clipPath>
+  <!-- the skyline and everything below the shoreline are left out of the leaf (a mask, so no red edge shows) -->
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+   <rect width="1024" height="692" fill="#fff"/>
+   <g fill="#000"><rect x="214" y="598" width="73" height="96"/><path d="M286 694V572H299.86V544H335.14V572H349V694Z"/><rect x="366" y="574" width="40" height="120"/><rect x="404" y="574" width="73" height="120"/><path d="M476 694V520L510.5 494L545 520V694Z"/><rect x="544" y="544" width="75" height="150"/><path d="M618 694V490H634.06V462H674.94V490H691V694Z"/><rect x="690" y="564" width="71" height="130"/><rect x="760" y="602" width="70" height="92"/><path d="M336 694L349 464H363L376 694Z"/>
+  <path d="M326 472Q356 446 386 472L388 486Q356 502 324 486Z"/>
+  <rect x="350" y="381.2" width="12" height="82.8"/>
+  <ellipse cx="356" cy="381.2" rx="14" ry="10"/>
+  <path d="M352 375.2L354 284.6H358L360 375.2Z"/></g>
+  </mask>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#tile)"/>
+ <g transform="translate(112.63999999999999 128.23999999999998) scale(0.78)">
+  <g mask="url(#cut)">
+   <path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z" transform="translate(512 470) scale(0.19851)" fill="url(#red)"/>
+   <g clip-path="url(#leaf)">
+    <!-- back range: tall, jagged Rockies -->
+    <path d="M100 692 L190 540 L232 575 L300 432 L338 476 L382 398 L432 488 L470 446 L520 340 L558 402 L586 384 L640 470 L690 418 L742 366 L792 446 L828 424 L924 560 V692Z" fill="#B8231A"/>
+    
+    <!-- front range: lower and darker -->
+    <path d="M100 692 L200 556 L262 604 L340 506 L398 566 L462 488 L522 560 L590 500 L650 572 L716 516 L774 584 L846 536 L924 610 V692Z" fill="#8E170F"/>
+   </g>
+  </g>
+  <rect x="190" y="722" width="644" height="34" rx="17" fill="url(#red)"/>
+  <rect x="300" y="792" width="424" height="30" rx="15" fill="#FF5446" opacity=".7"/>
+  <rect x="410" y="858" width="204" height="26" rx="13" fill="#FF5446" opacity=".4"/>
+ </g>
+</svg>
