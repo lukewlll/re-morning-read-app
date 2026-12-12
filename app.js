@@ -9,19 +9,24 @@ const PAGE = 10;                       // ranked stories revealed per scroll
 const CFG_KEY = "mr.config";
 const TAPS_KEY = "mr.taps";
 const CACHE_PREFIX = "mr.cache.";
+const TODAY = "__today";
+const MORE = "__more";
 
 const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");
 const $main = document.getElementById("main");
-const $day = document.getElementById("day");
-const $refresh = document.getElementById("refresh");
-const $settings = document.getElementById("settings");
+const $reader = document.getElementById("reader");
+const $sheet = document.getElementById("sheet");
+const $toast = document.getElementById("toast");
+const $ptr = document.getElementById("ptr");
 
 let config = loadJSON(CFG_KEY, null);
 let index = null;
-let current = null;
-let moreShown = 0;
+let current = null;       // the day's data
+let currentDay = null;    // its date
+let filter = TODAY;       // chip selected
 let observer = null;
+let readerOpen = false;
 
 // ---------- small helpers ----------
 function loadJSON(key, fallback) {
@@ -44,28 +49,89 @@ function h(tag, attrs, ...children) {
   }
   return el;
 }
+const ICONS = {
+  back: "M15 5l-7 7 7 7",
+  refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
+  gear: "M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-2 1.2l-.3 2h-4l-.3-2a7.6 7.6 0 0 1-2-1.2l-1.9.7-2-3.4 1.6-1.2a7.7 7.7 0 0 1 0-3L2.6 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 2-1.2l.3-2h4l.3 2a7.6 7.6 0 0 1 2 1.2l1.9-.7 2 3.4-1.6 1.2a7.7 7.7 0 0 1 0 3z",
+  share: "M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6",
+  dots: "M5 12h.01M12 12h.01M19 12h.01",
+  up: "M7 11l5-5 5 5M12 6v13",
+  down: "M7 13l5 5 5-5M12 18V5",
+  out: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+  lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z",
+  pin: "M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  chev: "M9 6l6 6-6 6",
+  chevdown: "M6 9l6 6 6-6",
+  check: "M5 12l5 5 9-10",
+  alert: "M12 8v5M12 16.5h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
+  eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+};
+function icon(name, cls = "ico") {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", cls);
+  svg.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", ICONS[name]);
+  svg.append(p);
+  return svg;
+}
 function safeUrl(u) {
   try { const url = new URL(u); return url.protocol === "https:" || url.protocol === "http:" ? url.href : null; }
   catch { return null; }
 }
 function safeImg(u) {
   if (typeof u === "string" && u.startsWith("data:image/")) return u;
+  if (DEMO && typeof u === "string" && /^demo\/img\/[\w.-]+$/.test(u)) return u;   // bundled demo pictures
   try { const url = new URL(u); return url.protocol === "https:" ? url.href : null; } catch { return null; }
 }
-function fmtDay(iso) {
-  const d = new Date(iso + "T12:00:00");
-  return d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" });
-}
+function dayDate(iso) { return new Date(iso + "T12:00:00"); }
+function fmtLong(iso) { return dayDate(iso).toLocaleDateString("en-CA", { month: "long", day: "numeric" }); }
+function fmtWeekday(iso) { return dayDate(iso).toLocaleDateString("en-CA", { weekday: "long" }); }
 function fmtShort(iso) {
   if (!iso) return "";
   const d = new Date(iso);
   return isNaN(d) ? "" : d.toLocaleDateString("en-CA", { month: "short", day: "numeric" });
 }
-function link(url, child, attrs = {}) {
-  const href = safeUrl(url);
-  return href ? h("a", { href, target: "_blank", rel: "noopener noreferrer", ...attrs }, child) : child;
+function fmtFull(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" }) + ", " +
+         d.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
 }
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+}
+function publisher(s) { return (s.sources && s.sources[0]) || (s.outlets && s.outlets[0] && s.outlets[0][1]) || ""; }
+function hue(str) { let n = 0; for (const c of str) n = (n * 31 + c.charCodeAt(0)) % 360; return n; }
+function badge(name) {
+  const letter = (name.replace(/^the\s+/i, "").match(/[A-Za-z0-9]/) || ["•"])[0].toUpperCase();
+  return h("span", { class: "badge", "data-h": String(Math.round(hue(name) / 30) % 12) }, letter);
+}
+function dek(s) { return s.dek || s.line || (s.bullets && s.bullets[0]) || ""; }
 function status(msg, cls = "status") { $main.replaceChildren(h("p", { class: cls }, msg)); }
+function toast(msg) {
+  $toast.textContent = msg; $toast.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => $toast.classList.remove("on"), 2200);
+}
+function picture(src, cls) {
+  const url = safeImg(src);
+  if (!url) return null;
+  const img = h("img", { src: url, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+  const fig = h("div", { class: "pic " + cls }, img);
+  img.addEventListener("load", () => fig.classList.add("loaded"));
+  img.addEventListener("error", () => {
+    const card = fig.closest(".card");
+    const figure = fig.closest("figure");
+    fig.remove();
+    if (figure && !figure.querySelector(".pic")) figure.remove();
+    if (card) card.classList.add("noimg");
+  });
+  return fig;
+}
 
 // ---------- data access ----------
 class KeyError extends Error {}
@@ -95,8 +161,18 @@ async function getFile(path) {
   if (r.status === 404) throw new MissingError(path);
   if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
   const text = await r.text();
-  try { localStorage.setItem(CACHE_PREFIX + path, text); } catch { /* full: fine */ }
+  cacheCopy(path, text);
   return text;
+}
+
+function cacheCopy(path, text) {
+  // Keep copies for offline reading; when storage is full, drop the oldest days first.
+  try { localStorage.setItem(CACHE_PREFIX + path, text); return; } catch { /* full */ }
+  const keys = Object.keys(localStorage).filter((k) => k.startsWith(CACHE_PREFIX) && !k.endsWith("index.json")).sort();
+  for (const k of keys) {
+    localStorage.removeItem(k);
+    try { localStorage.setItem(CACHE_PREFIX + path, text); return; } catch { /* still full */ }
+  }
 }
 
 function b64(text) {
@@ -106,10 +182,11 @@ function b64(text) {
   return btoa(bin);
 }
 
-async function saveTap(kind, story, day) {
+function tapOf(story) { return loadJSON(TAPS_KEY, {})[`${currentDay}:${story.story_id}`] || null; }
+
+async function saveTap(kind, story) {
   const taps = loadJSON(TAPS_KEY, {});
-  const key = `${day}:${story.story_id}`;
-  taps[key] = kind;
+  taps[`${currentDay}:${story.story_id}`] = kind;
   saveJSON(TAPS_KEY, taps);
   if (DEMO) return true;
   const at = new Date().toISOString();
@@ -117,7 +194,7 @@ async function saveTap(kind, story, day) {
   const body = {
     message: `App feedback: ${kind}`,
     branch: "main",
-    content: b64(JSON.stringify({ kind, at, edition: day, story_id: story.story_id,
+    content: b64(JSON.stringify({ kind, at, edition: currentDay, story_id: story.story_id,
                                   title: story.title || story.line, sources: story.sources || [],
                                   outlets: story.outlets || [] }, null, 1)),
   };
@@ -130,15 +207,391 @@ async function saveTap(kind, story, day) {
   return r.ok;
 }
 
-// ---------- setup ----------
+async function sendTap(kind, story, onDone) {
+  const ok = await saveTap(kind, story).catch(() => false);
+  if (ok) toast(kind === "more" ? "Saved: more like this" : "Saved: less like this");
+  else {
+    const taps = loadJSON(TAPS_KEY, {}); delete taps[`${currentDay}:${story.story_id}`]; saveJSON(TAPS_KEY, taps);
+    toast("Not saved. Check your connection and try again.");
+  }
+  if (onDone) onDone(ok);
+}
+
+// ---------- day model ----------
+function allStories(d) { return d.sections.flatMap((s) => s.stories); }
+function topIds(d) {
+  const ids = new Set(allStories(d).map((s) => s.story_id));
+  let top = (d.top_stories || []).filter((id) => ids.has(id));
+  if (!top.length) top = d.sections.map((s) => s.stories[0] && s.stories[0].story_id).filter(Boolean).slice(0, 3);
+  return top;
+}
+function findStory(id) {
+  if (!current) return null;
+  return allStories(current).find((s) => s.story_id === id) ||
+         (current.missed_yesterday || []).find((s) => s.story_id === id) ||
+         (current.more || []).find((s) => s.story_id === id) || null;
+}
+
+// ---------- cards ----------
+function metaLine(s, withTime) {
+  const parts = h("div", { class: "meta" });
+  const when = withTime ? fmtFull(s.published) : (fmtShort(s.published) || s.date || "");
+  if (when) parts.append(h("span", {}, when));
+  if (s.outside) parts.append(h("span", { class: "tag accent" }, "Outside your list"));
+  if (s.paywalled) parts.append(h("span", { class: "tag" }, icon("lock", "ico tiny"), "Paywalled"));
+  return parts;
+}
+
+function pubRow(s) {
+  const name = publisher(s);
+  const extra = (s.sources || []).length > 1 ? ` +${s.sources.length - 1}` : "";
+  return h("div", { class: "pub" }, name ? badge(name) : null, h("span", { class: "pub-name" }, name + extra));
+}
+
+function moreButton(s) {
+  return h("button", { class: "dots", "aria-label": "Options", onclick: (e) => { e.stopPropagation(); openSheet(s); } },
+           icon("dots", "ico"));
+}
+
+function openable(el, s) {
+  el.setAttribute("role", "button");
+  el.setAttribute("tabindex", "0");
+  el.addEventListener("click", () => openReader(s));
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter") openReader(s); });
+  return el;
+}
+
+function bigCard(s, hero) {
+  const card = h("article", { class: "card big" + (hero ? " hero" : "") });
+  const pic = picture(s.image, hero ? "hero-pic" : "big-pic");
+  if (pic) card.append(pic); else card.classList.add("noimg");
+  card.append(h("div", { class: "card-body" },
+    pubRow(s),
+    h("h3", { class: "title" }, s.title),
+    dek(s) ? h("p", { class: "dek" }, dek(s)) : null,
+    h("div", { class: "card-foot" }, metaLine(s), moreButton(s))));
+  return openable(card, s);
+}
+
+function rowCard(s, small) {
+  const card = h("article", { class: "card row" + (small ? " small" : "") });
+  card.append(h("div", { class: "row-text" },
+    pubRow(s),
+    h("h3", { class: "title" }, s.title || s.line),
+    s.why_missed ? h("p", { class: "why" }, s.why_missed) : null,
+    h("div", { class: "card-foot" }, metaLine(s), moreButton(s))));
+  const pic = picture(s.image, "thumb");
+  if (pic) card.append(pic); else card.classList.add("noimg");
+  return openable(card, s);
+}
+
+function heading(text, opts = {}) {
+  return h("div", { class: "sec-head" + (opts.accent ? " accent" : "") },
+    h("h2", {}, text, opts.link ? icon("chev", "ico chev") : null),
+    opts.sub ? h("p", { class: "sub" }, opts.sub) : null);
+}
+
+// ---------- the day ----------
+function renderDay(d, day) {
+  current = d; currentDay = day;
+  if (observer) observer.disconnect();
+  const chipList = [[TODAY, "Today"], ...d.sections.map((s) => [s.name, s.name])];
+  if ((d.more || []).length) chipList.push([MORE, "More stories"]);
+  if (!chipList.some(([k]) => k === filter)) filter = TODAY;
+  const chips = h("nav", { class: "chips", "aria-label": "Categories" });
+  for (const [key, label] of chipList) {
+    chips.append(h("button", { class: "chip-btn" + (filter === key ? " on" : ""), onclick: () => pick(key) }, label));
+  }
+
+  const feed = h("div", { class: "feed" });
+  if (filter === TODAY) todayFeed(d, feed);
+  else if (filter === MORE) moreFeed(feed, d.more || [], "More Stories", "Everything else worth a look, most relevant first.");
+  else sectionFeed(d, feed, filter);
+
+  $main.replaceChildren(masthead(d, day), chips, feed);
+  const on = chips.querySelector(".on");
+  if (on) chips.scrollLeft = Math.max(0, on.offsetLeft - 20);
+}
+
+function pick(key) {
+  filter = key;
+  const chips = $main.querySelector(".chips");
+  const stuck = chips && chips.getBoundingClientRect().top <= 1;
+  renderDay(current, currentDay);
+  if (stuck) {
+    const mast = $main.querySelector(".masthead");
+    window.scrollTo({ top: mast.offsetTop + mast.offsetHeight, behavior: "instant" });
+  }
+}
+
+function masthead(d, day) {
+  const latest = index && index.days[0] && index.days[0].date === day;
+  const many = index && index.days.length > 1;
+  const select = many ? h("select", { class: "day-select", "aria-label": "Choose a day" },
+    index.days.map((x, i) => h("option", { value: x.date, selected: x.date === day },
+      `${fmtWeekday(x.date)}, ${fmtLong(x.date)}` + (i === 0 ? " (latest)" : "")))) : null;
+  if (select) select.addEventListener("change", () => { filter = TODAY; loadDay(select.value).catch(() => toast("Could not load that day.")); });
+  return h("header", { class: "masthead" },
+    h("div", { class: "mast-row" },
+      h("div", { class: "brand" }, h("span", { class: "brand-mark" }), "Morning Read"),
+      h("div", { class: "mast-actions" },
+        h("button", { class: "round", "aria-label": "Refresh", onclick: () => refresh() }, icon("refresh")),
+        h("button", { class: "round", "aria-label": "Settings", onclick: () => showSettings() }, icon("gear")))),
+    h("label", { class: "dateline" },
+      h("span", {}, fmtLong(d.date || day)),
+      many ? icon("chevdown", "ico dl-chev") : null,
+      select),
+    h("p", { class: "kicker" }, (latest ? fmtWeekday(day) : "Past edition · " + fmtWeekday(day)) +
+      (d.generated_at ? " · " + fmtTime(d.generated_at) : "") + (d.quiet_day ? " · Quiet day" : "")));
+}
+
+function todayFeed(d, feed) {
+  const top = topIds(d);
+  const byId = Object.fromEntries(allStories(d).map((s) => [s.story_id, s]));
+  feed.append(heading("Top Stories", { accent: true }));
+  top.forEach((id, i) => feed.append(bigCard(byId[id], i === 0)));
+
+  if ((d.missed_yesterday || []).length) {
+    feed.append(heading("Missed Yesterday", { accent: true, sub: "Caught by the day-after check." }));
+    d.missed_yesterday.forEach((s) => feed.append(rowCard(s)));
+  }
+
+  for (const sec of d.sections) {
+    const rest = sec.stories.filter((s) => !top.includes(s.story_id));
+    if (!rest.length) continue;
+    const head = heading(sec.name, { link: true });
+    head.classList.add("tappable");
+    head.addEventListener("click", () => pick(sec.name));
+    feed.append(head);
+    rest.forEach((s) => feed.append(rowCard(s)));
+  }
+
+  if ((d.more || []).length) moreFeed(feed, d.more, "More Stories", `${d.more.length} more, ranked by relevance to you.`);
+  feed.append(coverage(d));
+}
+
+function sectionFeed(d, feed, name) {
+  const sec = d.sections.find((s) => s.name === name);
+  const top = topIds(d);
+  const stories = [...sec.stories].sort((a, b) => (top.includes(b.story_id) ? 1 : 0) - (top.includes(a.story_id) ? 1 : 0));
+  feed.append(heading(name, { accent: true }));
+  stories.forEach((s, i) => feed.append(i === 0 ? bigCard(s, false) : rowCard(s)));
+  const extra = (d.more || []).filter((m) => m.section === name);
+  if (extra.length) moreFeed(feed, extra, `More in ${name}`, `${extra.length} more, ranked by relevance.`);
+}
+
+function moreFeed(feed, items, title, sub) {
+  feed.append(heading(title, { sub }));
+  const list = h("div", { class: "more-list" });
+  const btn = h("button", { class: "pill wide" });
+  const sentinel = h("div", { class: "sentinel" });
+  let shown = 0;
+  function reveal() {
+    items.slice(shown, shown + PAGE).forEach((m) => list.append(rowCard(m, true)));
+    shown = Math.min(items.length, shown + PAGE);
+    btn.textContent = `Show ${Math.min(PAGE, items.length - shown)} more  ·  ${shown} of ${items.length}`;
+    if (shown >= items.length) { btn.remove(); sentinel.remove(); if (observer) observer.disconnect(); }
+  }
+  btn.addEventListener("click", reveal);
+  feed.append(list, btn, sentinel);
+  reveal();
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) reveal(); },
+                                      { rootMargin: "600px" });
+  setTimeout(() => sentinel.isConnected && observer.observe(sentinel), 400);
+}
+
+function coverage(d) {
+  const cov = d.coverage || {};
+  const fails = cov.failures || [];
+  const box = h("section", { class: "card coverage" },
+    h("div", { class: "cov-head" }, icon("eye"), h("h3", {}, "How complete is this?")),
+    h("div", { class: "stats" },
+      stat(cov.gathered ?? "–", "gathered"),
+      stat(cov.candidates ?? "–", "candidates"),
+      stat(cov.outside_items ?? 0, "outside list"),
+      stat(fails.length, "not reached", fails.length ? "warn" : "")),
+    d.check_note ? h("p", { class: "note" }, d.check_note) : null,
+    d.left_out ? h("p", { class: "small" }, h("strong", {}, "Left out: "), d.left_out) : null,
+    (cov.source_changes || []).length ? h("p", { class: "small" }, h("strong", {}, "Source changes: "), cov.source_changes.join(" ")) : null);
+  if (fails.length) {
+    box.append(h("div", { class: "fails" }, h("p", { class: "small strong" }, icon("alert", "ico tiny"), "Not reached today"),
+      h("ul", {}, fails.map((f) => h("li", {}, f)))));
+  }
+  const btn = h("button", { class: "pill wide" }, "See everything gathered");
+  const out = h("div", { class: "gathered" });
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; btn.textContent = "Loading…";
+    const entry = (index.days || []).find((x) => x.date === currentDay);
+    try {
+      out.replaceChildren(renderGathered(await getFile(entry && entry.gathered ? entry.gathered : `archive/${currentDay}-gathered.md`)));
+      btn.remove();
+    } catch { btn.disabled = false; btn.textContent = "Could not load it. Tap to retry."; }
+  });
+  box.append(btn, out);
+  return box;
+}
+function stat(n, label, cls = "") {
+  return h("div", { class: "stat " + cls }, h("div", { class: "n" }, String(n)), h("div", { class: "l" }, label));
+}
+
+function renderGathered(md) {
+  const rows = md.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| Status") && !l.startsWith("| ---"));
+  const list = h("ol", { class: "gathered-list" });
+  for (const row of rows) {
+    const cells = row.split(" | ").map((c) => c.replace(/^\|\s*|\s*\|$/g, "").trim());
+    const [st, outlets, when, headline] = cells;
+    const m = /^\[(.*)\]\((.*)\)$/.exec(headline || "");
+    const href = m ? safeUrl(m[2]) : null;
+    list.append(h("li", {},
+      h("span", { class: "tag" + (st === "IN EDITION" ? " accent" : "") }, st),
+      h("div", { class: "g-title" }, href ? h("a", { href, target: "_blank", rel: "noopener noreferrer" }, m[1]) : (m ? m[1] : headline || "")),
+      h("div", { class: "meta" }, [outlets, when].filter(Boolean).join(" · "))));
+  }
+  return h("div", {}, h("h3", { class: "g-head" }, `Everything gathered (${rows.length})`), list);
+}
+
+// ---------- reader (story page) ----------
+function openReader(s, fromHistory) {
+  if (!s) return;
+  const url = safeUrl(s.url);
+  const name = publisher(s) || "the source";
+  const chosen = tapOf(s);
+  const summary = (s.bullets && s.bullets.length) ? s.bullets : (s.line ? [s.line] : []);
+  const paras = Array.isArray(s.text) ? s.text : [];
+
+  const fb = h("div", { class: "feedback" });
+  for (const kind of ["more", "less"]) {
+    const b = h("button", { class: "pill" + (chosen === kind ? " on" : ""), "aria-pressed": chosen === kind ? "true" : "false" },
+      icon(kind === "more" ? "up" : "down", "ico tiny"), kind === "more" ? "More like this" : "Less like this");
+    b.addEventListener("click", () => {
+      fb.querySelectorAll("button").forEach((x) => { x.classList.remove("on"); x.disabled = true; });
+      b.classList.add("on");
+      sendTap(kind, s, (ok) => {
+        fb.querySelectorAll("button").forEach((x) => { x.disabled = false; });
+        if (!ok) b.classList.remove("on");
+      });
+    });
+    fb.append(b);
+  }
+
+  const pic = picture(s.image, "reader-pic");
+  const headlineOnly = /headline only/i.test(summary.join(" "));
+  const article = paras.length
+    ? h("div", { class: "article" }, h("div", { class: "label" }, "Article"), paras.map((p) => h("p", {}, p)))
+    : h("div", { class: "card empty-article" },
+        h("p", {}, s.paywalled ? `This one is behind ${name}'s paywall, so only what's above was read.`
+          : headlineOnly ? "Only the headline could be read for this one."
+          : "The full article isn't saved in this edition."),
+        url ? h("a", { class: "pill", href: url, target: "_blank", rel: "noopener noreferrer" }, `Open at ${name}`, icon("out", "ico tiny")) : null);
+
+  const backLabel = filter !== TODAY && filter !== MORE ? filter : "Today";
+  const page = h("div", { class: "reader-page" },
+    h("div", { class: "reader-bar" },
+      h("button", { class: "back", onclick: () => closeReader() }, icon("back"), h("span", {}, backLabel)),
+      h("div", { class: "bar-actions" },
+        url && navigator.share ? h("button", { class: "round", "aria-label": "Share", onclick: () => navigator.share({ title: s.title || s.line, url }).catch(() => {}) }, icon("share")) : null,
+        url ? h("a", { class: "round", href: url, target: "_blank", rel: "noopener noreferrer", "aria-label": `Open at ${name}` }, icon("out")) : null)),
+    pic ? h("figure", { class: "reader-fig" }, pic, (s.caption || s.address) ? h("figcaption", {}, s.caption || s.address) : null) : null,
+    h("div", { class: "reader-body" },
+      pubRow(s),
+      h("h1", { class: "reader-title" }, s.title || s.line),
+      metaLine(s, true),
+      s.why_missed ? h("p", { class: "why" }, "Missed yesterday: " + s.why_missed) : null,
+      summary.length ? h("section", { class: "card summary" },
+        h("div", { class: "label" }, "Summary"),
+        h("ul", {}, summary.map((b) => h("li", {}, b))),
+        s.address ? h("p", { class: "address" }, icon("pin", "ico tiny"), s.address) : null,
+        (s.sources || []).length > 1 ? h("p", { class: "small" }, "Reported by " + s.sources.join(", ")) : null) : null,
+      fb,
+      article,
+      url && paras.length ? h("a", { class: "pill wide solid", href: url, target: "_blank", rel: "noopener noreferrer" },
+        `Read it at ${name}`, icon("out", "ico tiny")) : null));
+
+  $reader.replaceChildren(page);
+  $reader.hidden = false;
+  $reader.scrollTop = 0;
+  $reader.style.transform = "";
+  requestAnimationFrame(() => requestAnimationFrame(() => $reader.classList.add("open")));
+  document.body.classList.add("noscroll");
+  readerOpen = true;
+  if (!fromHistory) history.pushState({ story: s.story_id, day: currentDay }, "");
+}
+
+function closeReader(fromHistory) {
+  if (!readerOpen) return;
+  if (!fromHistory) { history.back(); return; }
+  readerOpen = false;
+  $reader.classList.remove("open");
+  $reader.style.transform = "";
+  document.body.classList.remove("noscroll");
+  setTimeout(() => { if (!readerOpen) { $reader.hidden = true; $reader.replaceChildren(); } }, 320);
+}
+
+window.addEventListener("popstate", (e) => {
+  if (readerOpen) closeReader(true);
+  else if (e.state && e.state.story && e.state.day === currentDay) openReader(findStory(e.state.story), true);
+});
+
+// Swipe right from the left edge to go back, like a native app.
+(function edgeSwipe() {
+  let x0 = null, y0 = 0, dx = 0;
+  $reader.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    if (t.clientX < 28) { x0 = t.clientX; y0 = t.clientY; dx = 0; $reader.classList.add("dragging"); }
+  }, { passive: true });
+  $reader.addEventListener("touchmove", (e) => {
+    if (x0 === null) return;
+    const t = e.touches[0];
+    dx = Math.max(0, t.clientX - x0);
+    if (Math.abs(t.clientY - y0) > 40 && dx < 30) { x0 = null; $reader.classList.remove("dragging"); $reader.style.transform = ""; return; }
+    $reader.style.transform = `translateX(${dx}px)`;
+  }, { passive: true });
+  $reader.addEventListener("touchend", () => {
+    if (x0 === null) return;
+    $reader.classList.remove("dragging");
+    x0 = null;
+    if (dx > 90) closeReader(); else $reader.style.transform = "";
+  });
+})();
+
+// ---------- options sheet (•••) ----------
+function openSheet(s) {
+  const url = safeUrl(s.url);
+  const chosen = tapOf(s);
+  const close = () => { $sheet.classList.remove("open"); setTimeout(() => { $sheet.hidden = true; $sheet.replaceChildren(); }, 250); };
+  const act = (label, ico, fn, on) => h("button", { class: "sheet-item" + (on ? " on" : ""), onclick: () => { close(); fn(); } },
+    icon(ico, "ico"), h("span", {}, label), on ? icon("check", "ico check") : null);
+  const sheet = h("div", { class: "sheet", role: "dialog", "aria-label": "Story options" },
+    h("div", { class: "sheet-title" }, s.title || s.line),
+    h("div", { class: "sheet-group" },
+      act("More like this", "up", () => sendTap("more", s), chosen === "more"),
+      act("Less like this", "down", () => sendTap("less", s), chosen === "less")),
+    h("div", { class: "sheet-group" },
+      url && navigator.share ? act("Share", "share", () => navigator.share({ title: s.title || s.line, url }).catch(() => {})) : null,
+      url ? act(`Open at ${publisher(s) || "source"}`, "out", () => window.open(url, "_blank", "noopener,noreferrer")) : null),
+    h("button", { class: "sheet-cancel", onclick: close }, "Cancel"));
+  sheet.querySelectorAll(".sheet-group").forEach((g) => { if (!g.children.length) g.remove(); });
+  $sheet.replaceChildren(h("div", { class: "scrim", onclick: close }), sheet);
+  $sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => $sheet.classList.add("open")));
+}
+
+// ---------- setup and settings ----------
+function simplePage(title, ...children) {
+  return [h("header", { class: "masthead" },
+    h("div", { class: "mast-row" }, h("div", { class: "brand" }, h("span", { class: "brand-mark" }), "Morning Read")),
+    h("div", { class: "dateline static" }, title)),
+  h("div", { class: "feed" }, ...children)];
+}
+
 function showSetup(message) {
-  $day.hidden = true; $refresh.hidden = true; $settings.hidden = !config;
   const token = h("input", { type: "password", id: "token", autocomplete: "off", autocapitalize: "off",
                              spellcheck: "false", placeholder: "github_pat_…" });
   const repo = h("input", { type: "text", id: "repo", value: (config && config.repo) || DEFAULT_REPO,
                             autocapitalize: "off", spellcheck: "false" });
   const err = h("p", { class: "error" }, message || "");
-  const save = h("button", { class: "primary", onclick: async () => {
+  const save = h("button", { class: "pill wide solid", onclick: async () => {
     const t = token.value.trim(), rp = repo.value.trim();
     if (!t || !/^[\w.-]+\/[\w.-]+$/.test(rp)) { err.textContent = "Paste your key, and check the repo name."; return; }
     config = { token: t, repo: rp };
@@ -155,210 +608,98 @@ function showSetup(message) {
         : "Could not reach GitHub. Check your connection and try again.";
     }
   } }, "Save and open");
-  $main.replaceChildren(h("section", { class: "setup" },
-    h("h1", {}, "Set up Morning Read"),
-    h("p", {}, "Paste the GitHub key you made for this app. It stays on this phone and only opens your morning-read repo."),
-    h("label", { for: "token" }, "Key"), token,
-    h("label", { for: "repo" }, "Repo"), repo,
+  $main.replaceChildren(...simplePage("Set up",
+    h("p", { class: "lede" }, "Paste the GitHub key you made for this app. It stays on this phone and only opens your morning-read repo."),
+    h("div", { class: "card form" },
+      h("label", { for: "token" }, "Key"), token,
+      h("label", { for: "repo" }, "Repo"), repo),
     save, err,
-    h("p", { class: "fine" }, "No key yet? ", h("a", { href: "?demo=1" }, "Look at the demo"), " first."),
-  ));
+    h("p", { class: "small center" }, "No key yet? ", h("a", { href: "?demo=1" }, "Look at the demo"), " first.")));
 }
 
 function showSettings() {
   const masked = config ? config.token.slice(0, 15) + "…" : "";
-  $main.replaceChildren(h("section", { class: "setup" },
-    h("h1", {}, "Settings"),
-    h("p", {}, `Repo: ${config ? config.repo : "(demo)"}`),
-    config ? h("p", {}, `Key: ${masked}`) : null,
-    h("button", { class: "primary", onclick: () => showSetup() }, "Replace key"),
-    h("button", { class: "secondary", onclick: () => {
+  $main.replaceChildren(...simplePage("Settings",
+    h("div", { class: "card form" },
+      h("div", { class: "kv" }, h("span", {}, "Repo"), h("span", {}, config ? config.repo : "(demo)")),
+      config ? h("div", { class: "kv" }, h("span", {}, "Key"), h("span", {}, masked)) : null),
+    h("button", { class: "pill wide solid", onclick: () => start(currentDay) }, "Back to the news"),
+    h("button", { class: "pill wide", onclick: () => showSetup() }, "Replace key"),
+    h("button", { class: "pill wide danger", onclick: () => {
       localStorage.removeItem(CFG_KEY);
       Object.keys(localStorage).filter((k) => k.startsWith(CACHE_PREFIX)).forEach((k) => localStorage.removeItem(k));
       config = null; showSetup("Signed out. The key was removed from this phone.");
-    } }, "Remove key from this phone"),
-    h("button", { class: "secondary", onclick: () => start() }, "Back"),
-  ));
-}
-
-// ---------- rendering ----------
-function tapButtons(story, day) {
-  const taps = loadJSON(TAPS_KEY, {});
-  const chosen = taps[`${day}:${story.story_id}`];
-  const wrap = h("div", { class: "taps" });
-  for (const kind of ["more", "less"]) {
-    const btn = h("button", { class: "tap" + (chosen === kind ? " on" : ""), "aria-pressed": chosen === kind ? "true" : "false" },
-                  kind === "more" ? "More like this" : "Less like this");
-    btn.addEventListener("click", async () => {
-      wrap.querySelectorAll("button").forEach((b) => { b.classList.remove("on"); b.disabled = true; });
-      btn.classList.add("on");
-      const ok = await saveTap(kind, story, day).catch(() => false);
-      wrap.querySelectorAll("button").forEach((b) => { b.disabled = false; });
-      if (!ok) { btn.classList.remove("on"); btn.textContent = "Not saved, tap again"; }
-    });
-    wrap.append(btn);
-  }
-  return wrap;
-}
-
-function meta(s) {
-  const parts = [(s.sources || []).join(", ")];
-  if (s.published || s.date) parts.push(fmtShort(s.published) || s.date);
-  const el = h("div", { class: "meta" }, parts.filter(Boolean).join(" · "));
-  if (s.outside) el.append(h("span", { class: "chip" }, "outside your list"));
-  if (s.paywalled) el.append(h("span", { class: "chip grey" }, "paywalled"));
-  return el;
-}
-
-function storyCard(s, day) {
-  const img = safeImg(s.image);
-  const imgEl = img ? h("img", { src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer",
-                                 onerror: (e) => e.target.closest(".pic")?.remove() }) : null;
-  const card = h("article", { class: "story" + (s.feature ? " feature" : "") });
-  if (imgEl && s.feature) {
-    card.append(h("figure", { class: "pic wide" }, link(s.url, imgEl),
-      (s.caption || s.address) ? h("figcaption", {}, s.caption || s.address) : null));
-  }
-  const body = h("div", { class: "body" },
-    h("h3", {}, link(s.url, s.title)),
-    meta(s),
-    s.why_missed ? h("p", { class: "why" }, s.why_missed) : null,
-    h("ul", {}, (s.bullets || []).map((b) => h("li", {}, b))),
-    tapButtons(s, day));
-  if (imgEl && !s.feature) card.append(h("div", { class: "row" }, h("div", { class: "pic thumb" }, link(s.url, imgEl)), body));
-  else card.append(body);
-  return card;
-}
-
-function moreItem(m, day) {
-  const img = safeImg(m.image);
-  return h("li", { class: "more-item" },
-    img ? h("div", { class: "pic mini" }, h("img", { src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer",
-                                                     onerror: (e) => e.target.closest(".pic")?.remove() })) : null,
-    h("div", { class: "more-body" },
-      h("div", { class: "line" }, link(m.url, m.line)),
-      meta(m),
-      tapButtons(m, day)));
-}
-
-function renderDay(d, day) {
-  current = d;
-  moreShown = 0;
-  if (observer) observer.disconnect();
-  const frag = [];
-  frag.push(h("section", { class: "top" },
-    h("div", { class: "date" }, fmtDay(d.date)),
-    h("h1", {}, d.headline),
-    h("div", { class: "count" },
-      `${d.sections.reduce((n, s) => n + s.stories.length, 0)} stories` +
-      (d.more.length ? ` · ${d.more.length} more ranked` : "") + (d.quiet_day ? " · quiet day" : ""))));
-
-  if (d.missed_yesterday && d.missed_yesterday.length) {
-    frag.push(h("section", { class: "missed" }, h("h2", {}, "Missed yesterday"),
-      d.missed_yesterday.map((s) => storyCard(s, day))));
-  }
-  for (const sec of d.sections) {
-    frag.push(h("section", { class: "sec" }, h("h2", {}, sec.name), sec.stories.map((s) => storyCard(s, day))));
-  }
-
-  const list = h("ol", { class: "more-list" });
-  const counter = h("p", { class: "fine" });
-  const moreBtn = h("button", { class: "secondary" }, `Show ${PAGE} more`);
-  const sentinel = h("div", { class: "sentinel" });
-  function reveal() {
-    const next = d.more.slice(moreShown, moreShown + PAGE);
-    next.forEach((m) => list.append(moreItem(m, day)));
-    moreShown += next.length;
-    counter.textContent = `Showing ${moreShown} of ${d.more.length}, most relevant first.`;
-    if (moreShown >= d.more.length) { moreBtn.remove(); if (observer) observer.disconnect(); }
-  }
-  moreBtn.addEventListener("click", reveal);
-  if (d.more.length) {
-    frag.push(h("section", { class: "sec radar" }, h("h2", {}, "On the radar"), list, counter, moreBtn, sentinel));
-    reveal();
-    observer = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) reveal(); },
-                                        { rootMargin: "400px" });
-    setTimeout(() => observer.observe(sentinel), 300);
-  }
-
-  const cov = d.coverage || {};
-  const gatheredBtn = h("button", { class: "secondary" }, "See everything gathered");
-  const gatheredBox = h("div", { class: "gathered" });
-  gatheredBtn.addEventListener("click", async () => {
-    gatheredBtn.disabled = true; gatheredBtn.textContent = "Loading…";
-    const entry = (index.days || []).find((x) => x.date === day);
-    try {
-      gatheredBox.replaceChildren(renderGathered(await getFile(entry && entry.gathered ? entry.gathered : `archive/${day}-gathered.md`)));
-      gatheredBtn.remove();
-    } catch { gatheredBtn.disabled = false; gatheredBtn.textContent = "Could not load it, tap to retry"; }
-  });
-  frag.push(h("section", { class: "foot" },
-    d.check_note ? h("p", {}, h("strong", {}, "Coverage check: "), d.check_note) : null,
-    h("p", {}, h("strong", {}, "Gathered: "),
-      `${cov.gathered ?? "?"} items; ${cov.candidates ?? "?"} candidates, ${cov.outside_items ?? 0} from outlets outside your list` +
-      (cov.missed_checked ? `; ${cov.missed_checked} checked from yesterday.` : ".")),
-    d.left_out ? h("p", {}, h("strong", {}, "Left out: "), d.left_out) : null,
-    (cov.source_changes || []).length ? h("p", {}, h("strong", {}, "Source changes: "), cov.source_changes.join(" ")) : null,
-    (cov.failures || []).length ? h("p", {}, h("strong", {}, "Not reached: "), cov.failures.join("; ")) : null,
-    gatheredBtn, gatheredBox));
-
-  $main.replaceChildren(...frag);
+    } }, "Remove key from this phone")));
   window.scrollTo(0, 0);
-}
-
-function renderGathered(md) {
-  const rows = md.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| Status") && !l.startsWith("| ---"));
-  const list = h("ol", { class: "gathered-list" });
-  for (const row of rows) {
-    const cells = row.split(" | ").map((c) => c.replace(/^\|\s*|\s*\|$/g, "").trim());
-    const [st, outlets, when, headline] = cells;
-    const m = /^\[(.*)\]\((.*)\)$/.exec(headline || "");
-    list.append(h("li", {},
-      h("span", { class: "chip" + (st === "IN EDITION" ? "" : " grey") }, st),
-      " ", m ? link(m[2], m[1]) : headline || "", h("div", { class: "meta" }, [outlets, when].filter(Boolean).join(" · "))));
-  }
-  return h("div", {}, h("h2", {}, `Everything gathered (${rows.length})`), list);
 }
 
 // ---------- flow ----------
 async function loadDay(date) {
   const entry = index.days.find((x) => x.date === date) || index.days[0];
-  status("Loading " + fmtDay(entry.date) + "…");
   const d = JSON.parse(await getFile(entry.file));
   renderDay(d, entry.date);
-  localStorage.setItem("mr.lastDay", entry.date);
+  window.scrollTo(0, 0);
 }
 
-async function start() {
-  $settings.hidden = false;
+function emptyState(msg) {
+  $main.replaceChildren(...simplePage("Today",
+    h("div", { class: "card empty" }, h("p", {}, msg),
+      h("button", { class: "pill wide solid", onclick: () => refresh() }, icon("refresh", "ico tiny"), "Check again"))));
+}
+
+async function start(keepDay) {
   if (!DEMO && !config) { showSetup(); return; }
-  status("Loading…");
+  if (!current) status("Loading…");
   try {
     index = JSON.parse(await getFile("archive/index.json"));
   } catch (e) {
     if (e instanceof KeyError) { showSetup("GitHub refused the saved key. It may have expired or been revoked: paste a new one."); return; }
-    if (e instanceof MissingError) { status("No editions yet. The first real morning run will put one here. Tap ↻ to check again.", "status"); $refresh.hidden = false; return; }
-    status("Could not reach GitHub. Pull down or tap ↻ to try again.", "status error"); $refresh.hidden = false; return;
+    if (e instanceof MissingError) { emptyState("No editions yet. The first real morning run will put one here."); return; }
+    if (current) { renderDay(current, currentDay); toast("Offline. Showing the last copy."); return; }
+    emptyState("Could not reach GitHub. Check your connection."); return;
   }
-  if (!index.days || !index.days.length) { status("No editions yet. Tap ↻ to check again."); $refresh.hidden = false; return; }
-  $day.replaceChildren(...index.days.map((x) => h("option", { value: x.date }, fmtShort(x.date + "T12:00:00") + (x === index.days[0] ? " (latest)" : ""))));
-  $day.hidden = false; $refresh.hidden = false;
-  $day.value = index.days[0].date;
-  try { await loadDay(index.days[0].date); }
-  catch { status("Could not load the edition. Tap ↻ to try again.", "status error"); }
+  if (!index.days || !index.days.length) { emptyState("No editions yet."); return; }
+  const day = keepDay && index.days.some((x) => x.date === keepDay) ? keepDay : index.days[0].date;
+  try { await loadDay(day); }
+  catch { emptyState("Could not load the edition."); }
 }
 
-$day.addEventListener("change", () => loadDay($day.value).catch(() => status("Could not load that day.", "status error")));
-$refresh.addEventListener("click", () => start());
-$settings.addEventListener("click", () => showSettings());
+async function refresh() {
+  $ptr.classList.add("spin");
+  const latestBefore = index && index.days[0] && index.days[0].date;
+  const viewing = currentDay && currentDay !== latestBefore ? currentDay : null;
+  await start(viewing);
+  $ptr.classList.remove("spin", "pull", "ready");
+  if (latestBefore && index && index.days && index.days[0] && index.days[0].date !== latestBefore) toast("New edition");
+}
+
+// Pull down at the top to refresh.
+(function pullToRefresh() {
+  let y0 = null, pulled = 0;
+  window.addEventListener("touchstart", (e) => {
+    y0 = (!readerOpen && $sheet.hidden && window.scrollY <= 0) ? e.touches[0].clientY : null; pulled = 0;
+  }, { passive: true });
+  window.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    pulled = e.touches[0].clientY - y0;
+    $ptr.classList.toggle("pull", pulled > 30);
+    $ptr.classList.toggle("ready", pulled > 90);
+  }, { passive: true });
+  window.addEventListener("touchend", () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (pulled > 90) refresh(); else $ptr.classList.remove("pull", "ready");
+  });
+})();
 
 // Refresh when reopened after a while (the app stays in memory on iPhone).
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) hiddenAt = Date.now();
-  else if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && (config || DEMO)) start();
+  else if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && (config || DEMO) && !readerOpen) refresh();
 });
 
 if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (DEMO) document.body.classList.add("demo");
+history.replaceState(null, "");
 start();

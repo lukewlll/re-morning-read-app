@@ -33,7 +33,7 @@
        "RENX"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "image": "demo/img/p8.jpg"
     },
     {
      "story_id": "sfb64e5d6",
@@ -65,7 +65,7 @@
        "RENX"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%238c7b6b%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "image": "demo/img/p9.jpg"
     }
    ]
   },
@@ -128,7 +128,7 @@
        "Storeys"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "image": "demo/img/p10.jpg"
     },
     {
      "story_id": "sc30e37bd",
@@ -154,7 +154,7 @@
        "Storeys"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%237d6a8f%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "image": "demo/img/p11.jpg"
     }
    ]
   },
@@ -224,7 +224,7 @@
    "url": "https://example.com/story-0",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -264,7 +264,7 @@
    "url": "https://example.com/story-2",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -304,7 +304,7 @@
    "url": "https://example.com/story-4",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -344,7 +344,7 @@
    "url": "https://example.com/story-6",
    "paywalled": false,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -384,7 +384,7 @@
    "url": "https://example.com/story-8",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -424,7 +424,7 @@
    "url": "https://example.com/story-10",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -464,7 +464,7 @@
    "url": "https://example.com/story-12",
    "paywalled": true,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -504,7 +504,7 @@
    "url": "https://example.com/story-14",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -544,7 +544,7 @@
    "url": "https://example.com/story-16",
    "paywalled": false,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -584,7 +584,7 @@
    "url": "https://example.com/story-18",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -624,7 +624,7 @@
    "url": "https://example.com/story-20",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -664,7 +664,7 @@
    "url": "https://example.com/story-22",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -704,7 +704,7 @@
    "url": "https://example.com/story-24",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -744,7 +744,7 @@
    "url": "https://example.com/story-26",
    "paywalled": true,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -784,7 +784,7 @@
    "url": "https://example.com/story-28",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -824,7 +824,7 @@
    "url": "https://example.com/story-30",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
@@ -864,7 +864,7 @@
    "url": "https://example.com/story-32",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",

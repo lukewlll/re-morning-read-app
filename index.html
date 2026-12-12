@@ -12,22 +12,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Morning Read">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#0b5d63">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="bar">
-    <div class="bar-inner">
-      <span class="brand">Morning Read</span>
-      <select id="day" aria-label="Choose a day" hidden></select>
-      <button id="refresh" class="icon-btn" aria-label="Refresh" hidden>&#x21bb;</button>
-      <button id="settings" class="icon-btn" aria-label="Settings" hidden>&#x2699;</button>
-    </div>
-  </header>
+  <div id="ptr" class="ptr" aria-hidden="true"><span class="spinner"></span></div>
   <main id="main"><p class="status">Loading…</p></main>
+  <div id="reader" class="reader" hidden></div>
+  <div id="sheet" class="sheet-wrap" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

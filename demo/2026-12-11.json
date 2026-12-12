@@ -1,7 +1,7 @@
 {
  "date": "2026-12-11",
  "generated_at": "2026-12-11T09:20:00-06:00",
- "headline": "Northgate buys 12 retirement residences for $640 million, the year's biggest Canadian seniors housing deal.",
+ "headline": "Northgate Seniors Living buys 12 Ontario and B.C. retirement residences for $640M.",
  "quiet_day": false,
  "sections": [
   {
@@ -10,10 +10,12 @@
     {
      "story_id": "s42eac06a",
      "title": "Northgate buys 12 retirement residences for $640M",
+     "dek": "1,480 suites in Ontario and B.C.; about $432,000 per suite.",
      "bullets": [
-      "1,480 suites in Ontario and B.C.: 1,020 independent living, 460 assisted living; about $432,000 per suite.",
-      "Private family office sells; $380M first mortgage from a chartered bank. Closes Q1 2027.",
-      "Portfolio occupancy 93%, up from 89% a year earlier."
+      "$640M for 12 retirement residences in Ontario and B.C.; 1,480 suites: 1,020 independent living, 460 assisted living; no long-term care homes; roughly $432,000 per suite.",
+      "Seller: private family office. Financing: $380M first mortgage from a Canadian chartered bank (about 59% of price, my math) plus an equity raise.",
+      "Northgate will operate the residences under its own brand; portfolio occupancy 93% at end of Q3, up from 89% a year earlier.",
+      "Close expected Q1 2027, subject to licensing approvals in both provinces."
      ],
      "sources": [
       "RENX"
@@ -24,7 +26,7 @@
      "url": "https://example-renx.test/news/northgate-buys-12-retirement-residences",
      "paywalled": false,
      "feature": false,
-     "caption": "",
+     "caption": "A Northgate retirement residence in Burlington, Ont.",
      "address": null,
      "why_missed": null,
      "outlets": [
@@ -33,18 +35,26 @@
        "RENX"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "text": [
+      "Northgate Seniors Living has agreed to acquire 12 retirement residences in Ontario and British Columbia for $640 million, the company said Thursday. The portfolio holds 1,480 suites: 1,020 independent living and 460 assisted living. None are long-term care homes.",
+      "The price works out to roughly $432,000 per suite. The seller is a private family office. Financing comes from a $380-million first mortgage from a Canadian chartered bank and an equity raise.",
+      "The deal is expected to close in the first quarter of 2027, subject to licensing approvals in both provinces. Northgate will operate the residences under its own brand.",
+      "Occupancy across the portfolio stood at 93 per cent at the end of the third quarter, up from 89 per cent a year earlier, according to the release."
+     ],
+     "image": "demo/img/p0.jpg"
     },
     {
      "story_id": "sfb64e5d6",
-     "title": "Pinecrest sells Mississauga industrial portfolio for $410M",
+     "title": "Pinecrest REIT sells Mississauga industrial portfolio for $410M",
+     "dek": "5.1% cap rate; pension-backed buyer takes 1.2M sq. ft.",
      "bullets": [
-      "Six buildings, 1.2M sq. ft., about $342 per sq. ft., 5.1% cap rate; pension-backed buyer.",
-      "98% leased, 4.6-year average term. Proceeds repay credit line, fund Calgary development."
+      "$410M for six Mississauga industrial buildings, 1.2M sq. ft.; about $342 per sq. ft.; 5.1% going-in cap rate, per sources familiar with the deal.",
+      "Seller: Pinecrest REIT. Buyer: industrial platform backed by an unnamed Canadian pension fund.",
+      "98% leased; 4.6-year average remaining lease term. Proceeds to repay Pinecrest's credit facility and fund its development in Calgary."
      ],
      "sources": [
-      "RENX",
-      "Storeys"
+      "Storeys",
+      "RENX"
      ],
      "outside": false,
      "date": "Dec 10",
@@ -65,19 +75,20 @@
        "RENX"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%238c7b6b%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
-    }
-   ]
-  },
-  {
-   "name": "Hotels",
-   "stories": [
+     "text": [
+      "Pinecrest REIT has sold six industrial buildings in Mississauga totalling 1.2 million square feet for $410 million, or about $342 per square foot. The buyer is an industrial platform backed by a Canadian pension fund. The going-in cap rate is 5.1 per cent, according to sources familiar with the deal.",
+      "The buildings are 98 per cent leased with an average remaining lease term of 4.6 years. Pinecrest said it will use the proceeds to repay its credit facility and fund development in Calgary."
+     ],
+     "image": "demo/img/p1.jpg"
+    },
     {
      "story_id": "sce336e0f",
-     "title": "Downtown Calgary hotel sells for $58M",
+     "title": "Downtown Calgary 220-key hotel sells for $58M",
+     "dek": "About $264,000 per key for full-service downtown hotel.",
      "bullets": [
-      "220 keys, about $264,000 per key; Alberta investor group buys, operator stays on.",
-      "Calgary occupancy 71% over 12 months, ADR up 6%."
+      "$58M for a 220-key full-service hotel in downtown Calgary; about $264,000 per key, per the listing broker. Hotel and seller not named.",
+      "Buyer: group of Alberta investors; existing operator stays on under a new management agreement.",
+      "Calgary hotel occupancy averaged 71% over the past 12 months; ADR up 6%, per the broker."
      ],
      "sources": [
       "RENX"
@@ -97,7 +108,11 @@
        "RENX"
       ]
      ],
-     "image": null
+     "text": [
+      "A 220-key full-service hotel in downtown Calgary has sold for $58 million to a group of Alberta investors, according to the listing broker. That is about $264,000 per key. The hotel's operator will stay on under a new management agreement.",
+      "Calgary hotel occupancy averaged 71 per cent over the past 12 months, the broker said, with average daily rate up 6 per cent."
+     ],
+     "image": "demo/img/p2.jpg"
     }
    ]
   },
@@ -106,9 +121,12 @@
    "stories": [
     {
      "story_id": "sa610387c",
-     "title": "Bowfort files for 38-storey rental tower at Bay and Charles",
+     "title": "Bowfort files 38-storey rental tower at 1200 Bay St.",
+     "dek": "412 purpose-built rental units proposed at Bay and Charles.",
      "bullets": [
-      "412 purpose-built rental units over a four-storey podium, 41 parking spaces; aims for federal low-cost financing."
+      "38 storeys; 412 purpose-built rental units (8% three-bed) over a four-storey podium with 6,500 sq. ft. of retail; 41 parking spaces, about 0.1 per unit (my math).",
+      "Rezoning application filed with City of Toronto; replaces a two-storey commercial building. Developer Bowfort Capital bought the land in 2025.",
+      "Bowfort intends to use federal low-cost financing; community consultation meeting expected in spring."
      ],
      "sources": [
       "Storeys"
@@ -128,13 +146,21 @@
        "Storeys"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "text": [
+      "Bowfort Capital has filed a rezoning application with the City of Toronto for a 38-storey purpose-built rental tower at 1200 Bay St., at the corner of Bay and Charles streets. The proposal includes 412 rental units, 8 per cent of them three-bedroom, over a four-storey podium with 6,500 square feet of retail.",
+      "The site currently holds a two-storey commercial building. Bowfort bought the land in 2025. The firm says it intends to use federal low-cost financing for the project.",
+      "The application also asks for reduced parking, with 41 spaces proposed. A community consultation meeting is expected in the spring."
+     ],
+     "image": "demo/img/p3.jpg"
     },
     {
      "story_id": "sc30e37bd",
-     "title": "Vancouver highrise starts fall to three as land prices drop 18%",
+     "title": "Vancouver highrise starts drop to three; land prices fall 18%",
+     "dek": "Highrise land down 18% to about $210 per buildable sq. ft.",
      "bullets": [
-      "Three concrete towers started in Q3, down from 11; land about $210 per buildable sq. ft. Two of three are rental."
+      "3 concrete residential towers started in Metro Vancouver in Q3, vs. 11 a year earlier; 2 of the 3 are purpose-built rental.",
+      "Average highrise land price about $210 per buildable sq. ft., down 18% year over year, per a land brokerage report (brokerage not named).",
+      "Developers cite weak presales and construction costs."
      ],
      "sources": [
       "Storeys"
@@ -154,7 +180,11 @@
        "Storeys"
       ]
      ],
-     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%237d6a8f%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+     "text": [
+      "Only three concrete residential towers started construction in Metro Vancouver in the third quarter, down from eleven a year earlier, according to a new report from a land brokerage. Average highrise land prices fell 18 per cent year over year to about $210 per buildable square foot.",
+      "Developers cited presale weakness and construction costs. Purpose-built rental projects made up two of the three starts."
+     ],
+     "image": "demo/img/p4.jpg"
     }
    ]
   },
@@ -163,9 +193,10 @@
    "stories": [
     {
      "story_id": "s0757dd11",
-     "title": "Bank of Canada holds at 2.25%",
+     "title": "Bank of Canada holds at 2.25% in final 2026 decision",
+     "dek": "Overnight rate unchanged at 2.25%; long pause signalled.",
      "bullets": [
-      "Final decision of the year; signals a long pause."
+      "Overnight rate held at 2.25% in the bank's final decision of the year; bank signalled a long pause. Article paywalled (headline only; details not yet read)."
      ],
      "sources": [
       "RENX"
@@ -185,6 +216,7 @@
        "RENX"
       ]
      ],
+     "text": [],
      "image": null
     }
    ]
@@ -205,7 +237,7 @@
    "published": "2026-12-10T22:40:00+00:00",
    "url": "https://example.com/banff",
    "paywalled": false,
-   "image": null,
+   "image": "demo/img/p5.jpg",
    "feature": false,
    "caption": "",
    "address": null,
@@ -215,7 +247,9 @@
      "example.com",
      "Example Mountain News"
     ]
-   ]
+   ],
+   "dek": "Town council upholds refusal of 60-key hotel's rooftop spa; developer weighing t",
+   "text": []
   }
  ],
  "more": [
@@ -231,13 +265,15 @@
    "url": "https://example-renx.test/news/harbourline-special-distribution",
    "paywalled": false,
    "published": "2026-12-10T17:05:00+00:00",
-   "image": null,
+   "image": "demo/img/p6.jpg",
    "outlets": [
     [
      "example-renx.test",
      "RENX"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-0",
@@ -251,13 +287,15 @@
    "url": "https://example.com/story-0",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p7.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-1",
@@ -271,13 +309,15 @@
    "url": "https://example.com/story-1",
    "paywalled": false,
    "published": "2026-12-11T11:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p8.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-2",
@@ -291,13 +331,15 @@
    "url": "https://example.com/story-2",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-3",
@@ -311,13 +353,15 @@
    "url": "https://example.com/story-3",
    "paywalled": false,
    "published": "2026-12-11T13:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p9.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-4",
@@ -331,13 +375,15 @@
    "url": "https://example.com/story-4",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p10.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-5",
@@ -351,13 +397,15 @@
    "url": "https://example.com/story-5",
    "paywalled": true,
    "published": "2026-12-11T15:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p11.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-6",
@@ -371,13 +419,15 @@
    "url": "https://example.com/story-6",
    "paywalled": false,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-7",
@@ -391,13 +441,15 @@
    "url": "https://example.com/story-7",
    "paywalled": false,
    "published": "2026-12-11T17:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p0.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-8",
@@ -411,13 +463,15 @@
    "url": "https://example.com/story-8",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p1.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-9",
@@ -431,13 +485,15 @@
    "url": "https://example.com/story-9",
    "paywalled": false,
    "published": "2026-12-11T19:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p2.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-10",
@@ -451,13 +507,15 @@
    "url": "https://example.com/story-10",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-11",
@@ -471,13 +529,15 @@
    "url": "https://example.com/story-11",
    "paywalled": false,
    "published": "2026-12-11T11:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p3.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-12",
@@ -491,13 +551,15 @@
    "url": "https://example.com/story-12",
    "paywalled": true,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p4.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-13",
@@ -511,13 +573,15 @@
    "url": "https://example.com/story-13",
    "paywalled": false,
    "published": "2026-12-11T13:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p5.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-14",
@@ -531,13 +595,15 @@
    "url": "https://example.com/story-14",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-15",
@@ -551,13 +617,15 @@
    "url": "https://example.com/story-15",
    "paywalled": false,
    "published": "2026-12-11T15:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p6.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-16",
@@ -571,13 +639,15 @@
    "url": "https://example.com/story-16",
    "paywalled": false,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p7.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-17",
@@ -591,13 +661,15 @@
    "url": "https://example.com/story-17",
    "paywalled": false,
    "published": "2026-12-11T17:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p8.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-18",
@@ -611,13 +683,15 @@
    "url": "https://example.com/story-18",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-19",
@@ -631,13 +705,15 @@
    "url": "https://example.com/story-19",
    "paywalled": true,
    "published": "2026-12-11T19:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p9.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-20",
@@ -651,13 +727,15 @@
    "url": "https://example.com/story-20",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p10.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-21",
@@ -671,13 +749,15 @@
    "url": "https://example.com/story-21",
    "paywalled": false,
    "published": "2026-12-11T11:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p11.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-22",
@@ -691,13 +771,15 @@
    "url": "https://example.com/story-22",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-23",
@@ -711,13 +793,15 @@
    "url": "https://example.com/story-23",
    "paywalled": false,
    "published": "2026-12-11T13:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p0.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-24",
@@ -731,13 +815,15 @@
    "url": "https://example.com/story-24",
    "paywalled": false,
    "published": "2026-12-11T14:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p1.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-25",
@@ -751,13 +837,15 @@
    "url": "https://example.com/story-25",
    "paywalled": false,
    "published": "2026-12-11T15:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p2.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-26",
@@ -771,13 +859,15 @@
    "url": "https://example.com/story-26",
    "paywalled": true,
    "published": "2026-12-11T16:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-27",
@@ -791,13 +881,15 @@
    "url": "https://example.com/story-27",
    "paywalled": false,
    "published": "2026-12-11T17:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p3.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-28",
@@ -811,13 +903,15 @@
    "url": "https://example.com/story-28",
    "paywalled": false,
    "published": "2026-12-11T18:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p4.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-29",
@@ -831,13 +925,15 @@
    "url": "https://example.com/story-29",
    "paywalled": false,
    "published": "2026-12-11T19:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p5.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   },
   {
    "story_id": "demo-30",
@@ -851,13 +947,15 @@
    "url": "https://example.com/story-30",
    "paywalled": false,
    "published": "2026-12-11T10:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": null,
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rental pipeline",
+   "text": []
   },
   {
    "story_id": "demo-31",
@@ -871,13 +969,15 @@
    "url": "https://example.com/story-31",
    "paywalled": false,
    "published": "2026-12-11T11:00:00+00:00",
-   "image": null,
+   "image": "demo/img/p6.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Rates",
+   "text": []
   },
   {
    "story_id": "demo-32",
@@ -891,17 +991,19 @@
    "url": "https://example.com/story-32",
    "paywalled": false,
    "published": "2026-12-11T12:00:00+00:00",
-   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "image": "demo/img/p7.jpg",
    "outlets": [
     [
      "example.com",
      "Example Outlet"
     ]
-   ]
+   ],
+   "section": "Other",
+   "text": []
   }
  ],
- "left_out": "Harbourline's special distribution and NCIB renewal",
- "check_note": "Demo data: 412 items reviewed from 24 sources and 16 searches; day-after check found 1 item missed yesterday.",
+ "left_out": "1 routine REIT capital action (Harbourline special distribution and NCIB renewal).",
+ "check_note": "Thin pile: 7 listed items, no discovery results. BoC story paywalled, only summary read. No Fed, bond yield, U.S. hotel or debt items gathered. Day-after check: no missed_check items supplied, so nothing to review.",
  "coverage": {
   "sources_ok": [
    "RENX",
@@ -918,5 +1020,11 @@
   "outside_items": 61,
   "missed_checked": 37,
   "source_changes": []
- }
+ },
+ "top_stories": [
+  "s42eac06a",
+  "sfb64e5d6",
+  "sce336e0f",
+  "s0757dd11"
+ ]
 }
