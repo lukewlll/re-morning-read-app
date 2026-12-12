@@ -11,17 +11,18 @@ const LEAF_H = 800, LEAF_X = 512, LEAF_Y = 470, GROUND = 692;
 const leaf = (fill) =>
   `<path d="${LEAF}" transform="translate(${LEAF_X} ${LEAF_Y}) scale(${(LEAF_H / 4030).toFixed(5)})" fill="${fill}"/>`;
 
-// Mountains: [x, y] points from the left foot to the right foot (the feet hide behind buildings)
-const BACK_PTS = [[340,692],[304,552],[326,506],[361,467],[391,432],[423,400],[462,423],[512,342],[564,421],[605,395],[642,428],[676,464],[713,503],[725,552],[690,692]];
-// middle range: its peaks sit in the back range's dips, so the troughs mostly disappear
-const MID_PTS = [[330,692],[320,598],[348,536],[402,485],[462,439],[512,464],[564,437],[624,476],[680,526],[706,598],[694,692]];
-const FRONT_PTS = [[337,692],[322,632],[382,586],[447,556],[512,568],[577,547],[650,577],[715,632],[698,692]];
+// Mountains: [x, y] points from the left foot to the right foot (the feet hide behind buildings
+// or outside the leaf, which clips them)
+const BACK_PTS = [[340,692],[200,560],[240,512],[290,470],[330,432],[372,456],[423,402],[466,428],[512,344],[560,426],[605,398],[652,452],[696,430],[742,460],[790,484],[832,528],[690,692]];
+// middle and front ranges sit lower so the back range and its snowcaps read clearly
+const MID_PTS = [[330,692],[190,582],[248,544],[300,522],[350,492],[410,512],[462,468],[512,492],[562,466],[618,504],[678,490],[732,520],[790,544],[830,584],[694,692]];
+const FRONT_PTS = [[337,692],[248,646],[318,588],[392,590],[456,552],[512,586],[578,540],[660,570],[722,598],[792,616],[698,692]];
 const poly = pts => 'M' + pts.map(p => p.join(' ')).join(' L') + 'Z';
 const BACK = poly(BACK_PTS), MID = poly(MID_PTS), FRONT = poly(FRONT_PTS);
 // Snowcaps: [peak x, peak y, depth]. Each cap is a band with a ragged lower edge, clipped to the
 // back range itself, so it always follows the slopes exactly.
 // [peak x, peak y, depth, left valley x, right valley x]: each cap stays between its own valleys
-const CAPS = [[512,342,46,462,564],[423,400,18,361,462],[605,395,18,564,676]];
+const CAPS = [[512,344,46,466,560],[423,402,18,372,466],[605,398,18,560,652],[330,432,16,290,372],[696,430,16,652,742]];
 function snow([x, y, d, l, r]) {
   return `<path d="M${l} ${y-40} H${r} V${y+d*.8} L${x+d*.55} ${y+d*.8} L${x+d*.3} ${y+d*1.1} L${x} ${y+d*.72} L${x-d*.3} ${y+d*1.05} L${x-d*.6} ${y+d*.78} L${l} ${y+d*.78}Z"/>`;
 }
