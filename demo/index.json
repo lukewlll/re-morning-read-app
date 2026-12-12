@@ -1,0 +1,22 @@
+{
+ "days": [
+  {
+   "date": "2026-12-11",
+   "headline": "Northgate buys 12 retirement residences for $640 million, the year's biggest Canadian seniors housing deal.",
+   "count": 6,
+   "more": 34,
+   "missed": 1,
+   "file": "archive/2026-12-11.json",
+   "gathered": "archive/gathered.md"
+  },
+  {
+   "date": "2026-12-10",
+   "headline": "Sample earlier day: Pinecrest sells Mississauga industrial portfolio for $410M.",
+   "count": 6,
+   "more": 34,
+   "missed": 0,
+   "file": "archive/2026-12-10.json",
+   "gathered": "archive/gathered.md"
+  }
+ ]
+}

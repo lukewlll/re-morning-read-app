@@ -1,0 +1,922 @@
+{
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T09:20:00-06:00",
+ "headline": "Northgate buys 12 retirement residences for $640 million, the year's biggest Canadian seniors housing deal.",
+ "quiet_day": false,
+ "sections": [
+  {
+   "name": "Deals",
+   "stories": [
+    {
+     "story_id": "s42eac06a",
+     "title": "Northgate buys 12 retirement residences for $640M",
+     "bullets": [
+      "1,480 suites in Ontario and B.C.: 1,020 independent living, 460 assisted living; about $432,000 per suite.",
+      "Private family office sells; $380M first mortgage from a chartered bank. Closes Q1 2027.",
+      "Portfolio occupancy 93%, up from 89% a year earlier."
+     ],
+     "sources": [
+      "RENX"
+     ],
+     "outside": false,
+     "date": "Dec 10",
+     "published": "2026-12-10T17:05:00+00:00",
+     "url": "https://example-renx.test/news/northgate-buys-12-retirement-residences",
+     "paywalled": false,
+     "feature": false,
+     "caption": "",
+     "address": null,
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-renx.test",
+       "RENX"
+      ]
+     ],
+     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+    },
+    {
+     "story_id": "sfb64e5d6",
+     "title": "Pinecrest sells Mississauga industrial portfolio for $410M",
+     "bullets": [
+      "Six buildings, 1.2M sq. ft., about $342 per sq. ft., 5.1% cap rate; pension-backed buyer.",
+      "98% leased, 4.6-year average term. Proceeds repay credit line, fund Calgary development."
+     ],
+     "sources": [
+      "RENX",
+      "Storeys"
+     ],
+     "outside": false,
+     "date": "Dec 10",
+     "published": "2026-12-10T17:05:00+00:00",
+     "url": "https://example-storeys.test/news/pinecrest-mississauga-industrial-sale",
+     "paywalled": false,
+     "feature": false,
+     "caption": "",
+     "address": null,
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-storeys.test",
+       "Storeys"
+      ],
+      [
+       "example-renx.test",
+       "RENX"
+      ]
+     ],
+     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%238c7b6b%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+    }
+   ]
+  },
+  {
+   "name": "Hotels",
+   "stories": [
+    {
+     "story_id": "sce336e0f",
+     "title": "Downtown Calgary hotel sells for $58M",
+     "bullets": [
+      "220 keys, about $264,000 per key; Alberta investor group buys, operator stays on.",
+      "Calgary occupancy 71% over 12 months, ADR up 6%."
+     ],
+     "sources": [
+      "RENX"
+     ],
+     "outside": false,
+     "date": "Dec 10",
+     "published": "2026-12-10T17:05:00+00:00",
+     "url": "https://example-renx.test/news/calgary-downtown-hotel-sold",
+     "paywalled": false,
+     "feature": false,
+     "caption": "",
+     "address": null,
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-renx.test",
+       "RENX"
+      ]
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "name": "Rental pipeline",
+   "stories": [
+    {
+     "story_id": "sa610387c",
+     "title": "Bowfort files for 38-storey rental tower at Bay and Charles",
+     "bullets": [
+      "412 purpose-built rental units over a four-storey podium, 41 parking spaces; aims for federal low-cost financing."
+     ],
+     "sources": [
+      "Storeys"
+     ],
+     "outside": false,
+     "date": "Dec 10",
+     "published": "2026-12-10T21:10:00+00:00",
+     "url": "https://example-storeys.test/news/bowfort-1200-bay-rental-tower",
+     "paywalled": false,
+     "feature": true,
+     "caption": "1200 Bay St., Toronto",
+     "address": "1200 Bay St., Toronto",
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-storeys.test",
+       "Storeys"
+      ]
+     ],
+     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+    },
+    {
+     "story_id": "sc30e37bd",
+     "title": "Vancouver highrise starts fall to three as land prices drop 18%",
+     "bullets": [
+      "Three concrete towers started in Q3, down from 11; land about $210 per buildable sq. ft. Two of three are rental."
+     ],
+     "sources": [
+      "Storeys"
+     ],
+     "outside": false,
+     "date": "Dec 11",
+     "published": "2026-12-11T12:00:00+00:00",
+     "url": "https://example-storeys.test/news/vancouver-highrise-starts-land-prices",
+     "paywalled": false,
+     "feature": false,
+     "caption": "",
+     "address": null,
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-storeys.test",
+       "Storeys"
+      ]
+     ],
+     "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%237d6a8f%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3ESample%20photo%3C/text%3E%3C/svg%3E"
+    }
+   ]
+  },
+  {
+   "name": "Rates",
+   "stories": [
+    {
+     "story_id": "s0757dd11",
+     "title": "Bank of Canada holds at 2.25%",
+     "bullets": [
+      "Final decision of the year; signals a long pause."
+     ],
+     "sources": [
+      "RENX"
+     ],
+     "outside": false,
+     "date": "Dec 10",
+     "published": "2026-12-10T17:05:00+00:00",
+     "url": null,
+     "paywalled": true,
+     "feature": false,
+     "caption": "",
+     "address": null,
+     "why_missed": null,
+     "outlets": [
+      [
+       "example-paywalled.test",
+       "RENX"
+      ]
+     ],
+     "image": null
+    }
+   ]
+  }
+ ],
+ "missed_yesterday": [
+  {
+   "story_id": "demo-missed",
+   "title": "Banff rooftop spa appeal rejected",
+   "bullets": [
+    "Town council upholds refusal of 60-key hotel's rooftop spa; developer weighing tribunal appeal."
+   ],
+   "sources": [
+    "Example Mountain News"
+   ],
+   "outside": true,
+   "date": "Dec 10",
+   "published": "2026-12-10T22:40:00+00:00",
+   "url": "https://example.com/banff",
+   "paywalled": false,
+   "image": null,
+   "feature": false,
+   "caption": "",
+   "address": null,
+   "why_missed": "only in an outlet outside your list, posted after yesterday's run",
+   "outlets": [
+    [
+     "example.com",
+     "Example Mountain News"
+    ]
+   ]
+  }
+ ],
+ "more": [
+  {
+   "story_id": "sff991e60",
+   "score": 22,
+   "line": "Harbourline REIT: $0.12 special distribution; NCIB renewed for up to 10% of float.",
+   "title": "Harbourline REIT announces special year-end distribution",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example-renx.test/news/harbourline-special-distribution",
+   "paywalled": false,
+   "published": "2026-12-10T17:05:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example-renx.test",
+     "RENX"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-0",
+   "score": 88,
+   "line": "Edmonton industrial land sale; sample figure $132M.",
+   "title": "Edmonton industrial land sale",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-0",
+   "paywalled": false,
+   "published": "2026-12-11T10:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-1",
+   "score": 86,
+   "line": "Ottawa office-to-residential conversion; sample figure $167M.",
+   "title": "Ottawa office-to-residential conversion",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-1",
+   "paywalled": false,
+   "published": "2026-12-11T11:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-2",
+   "score": 84,
+   "line": "Halifax rental tower approved; sample figure $381M.",
+   "title": "Halifax rental tower approved",
+   "sources": [
+    "Bisnow"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-2",
+   "paywalled": false,
+   "published": "2026-12-11T12:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-3",
+   "score": 82,
+   "line": "U.S. hotel RevPAR edges up in November; sample figure $257M.",
+   "title": "U.S. hotel RevPAR edges up in November",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-3",
+   "paywalled": false,
+   "published": "2026-12-11T13:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-4",
+   "score": 80,
+   "line": "Montreal seniors residence refinanced; sample figure $91M.",
+   "title": "Montreal seniors residence refinanced",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-4",
+   "paywalled": false,
+   "published": "2026-12-11T14:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-5",
+   "score": 78,
+   "line": "Calgary Beltline rezoning; sample figure $46M.",
+   "title": "Calgary Beltline rezoning",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-5",
+   "paywalled": true,
+   "published": "2026-12-11T15:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-6",
+   "score": 76,
+   "line": "Surrey purpose-built rental filing; sample figure $217M.",
+   "title": "Surrey purpose-built rental filing",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-6",
+   "paywalled": false,
+   "published": "2026-12-11T16:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-7",
+   "score": 74,
+   "line": "Kelowna resort expansion; sample figure $293M.",
+   "title": "Kelowna resort expansion",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-7",
+   "paywalled": false,
+   "published": "2026-12-11T17:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-8",
+   "score": 72,
+   "line": "Winnipeg multifamily portfolio trade; sample figure $421M.",
+   "title": "Winnipeg multifamily portfolio trade",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-8",
+   "paywalled": false,
+   "published": "2026-12-11T18:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-9",
+   "score": 70,
+   "line": "Toronto condo presales slump; sample figure $125M.",
+   "title": "Toronto condo presales slump",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-9",
+   "paywalled": false,
+   "published": "2026-12-11T19:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-10",
+   "score": 68,
+   "line": "Vancouver industrial vacancy rises; sample figure $278M.",
+   "title": "Vancouver industrial vacancy rises",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-10",
+   "paywalled": false,
+   "published": "2026-12-11T10:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-11",
+   "score": 66,
+   "line": "Pension fund backs student housing JV; sample figure $153M.",
+   "title": "Pension fund backs student housing JV",
+   "sources": [
+    "Storeys"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-11",
+   "paywalled": false,
+   "published": "2026-12-11T11:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-12",
+   "score": 64,
+   "line": "Saskatoon retail plaza sold; sample figure $435M.",
+   "title": "Saskatoon retail plaza sold",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-12",
+   "paywalled": true,
+   "published": "2026-12-11T12:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-13",
+   "score": 62,
+   "line": "Victoria hotel conversion; sample figure $66M.",
+   "title": "Victoria hotel conversion",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-13",
+   "paywalled": false,
+   "published": "2026-12-11T13:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-14",
+   "score": 60,
+   "line": "GTA land prices soften; sample figure $121M.",
+   "title": "GTA land prices soften",
+   "sources": [
+    "RENX"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-14",
+   "paywalled": false,
+   "published": "2026-12-11T14:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-15",
+   "score": 58,
+   "line": "Fed holds rates steady; sample figure $436M.",
+   "title": "Fed holds rates steady",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-15",
+   "paywalled": false,
+   "published": "2026-12-11T15:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-16",
+   "score": 56,
+   "line": "CMHC MLI Select changes; sample figure $340M.",
+   "title": "CMHC MLI Select changes",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-16",
+   "paywalled": false,
+   "published": "2026-12-11T16:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-17",
+   "score": 54,
+   "line": "Regina office tower foreclosure; sample figure $421M.",
+   "title": "Regina office tower foreclosure",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-17",
+   "paywalled": false,
+   "published": "2026-12-11T17:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-18",
+   "score": 52,
+   "line": "Mississauga logistics facility leased; sample figure $111M.",
+   "title": "Mississauga logistics facility leased",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-18",
+   "paywalled": false,
+   "published": "2026-12-11T18:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-19",
+   "score": 50,
+   "line": "Quebec City hotel sale; sample figure $96M.",
+   "title": "Quebec City hotel sale",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-19",
+   "paywalled": true,
+   "published": "2026-12-11T19:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-20",
+   "score": 48,
+   "line": "Lethbridge seniors campus breaks ground; sample figure $160M.",
+   "title": "Lethbridge seniors campus breaks ground",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-20",
+   "paywalled": false,
+   "published": "2026-12-11T10:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-21",
+   "score": 46,
+   "line": "Burnaby tower topped off; sample figure $56M.",
+   "title": "Burnaby tower topped off",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-21",
+   "paywalled": false,
+   "published": "2026-12-11T11:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-22",
+   "score": 44,
+   "line": "REIT trims guidance; sample figure $444M.",
+   "title": "REIT trims guidance",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-22",
+   "paywalled": false,
+   "published": "2026-12-11T12:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-23",
+   "score": 42,
+   "line": "Calgary downtown office conversions tally; sample figure $355M.",
+   "title": "Calgary downtown office conversions tally",
+   "sources": [
+    "Bisnow"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-23",
+   "paywalled": false,
+   "published": "2026-12-11T13:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-24",
+   "score": 40,
+   "line": "Barrie rental townhomes approved; sample figure $271M.",
+   "title": "Barrie rental townhomes approved",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-24",
+   "paywalled": false,
+   "published": "2026-12-11T14:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-25",
+   "score": 38,
+   "line": "Red Deer industrial build-to-suit; sample figure $139M.",
+   "title": "Red Deer industrial build-to-suit",
+   "sources": [
+    "Storeys"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-25",
+   "paywalled": false,
+   "published": "2026-12-11T15:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-26",
+   "score": 36,
+   "line": "Hamilton waterfront plan advances; sample figure $138M.",
+   "title": "Hamilton waterfront plan advances",
+   "sources": [
+    "Bisnow"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-26",
+   "paywalled": true,
+   "published": "2026-12-11T16:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-27",
+   "score": 34,
+   "line": "Canmore employee housing project; sample figure $155M.",
+   "title": "Canmore employee housing project",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-27",
+   "paywalled": false,
+   "published": "2026-12-11T17:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-28",
+   "score": 32,
+   "line": "U.S. hotel CMBS delinquencies dip; sample figure $57M.",
+   "title": "U.S. hotel CMBS delinquencies dip",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-28",
+   "paywalled": false,
+   "published": "2026-12-11T18:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%239a7f4a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-29",
+   "score": 30,
+   "line": "Waterloo student residence sold; sample figure $15M.",
+   "title": "Waterloo student residence sold",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-29",
+   "paywalled": false,
+   "published": "2026-12-11T19:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-30",
+   "score": 28,
+   "line": "Laval multifamily financing; sample figure $305M.",
+   "title": "Laval multifamily financing",
+   "sources": [
+    "Example Outlet"
+   ],
+   "outside": true,
+   "url": "https://example.com/story-30",
+   "paywalled": false,
+   "published": "2026-12-11T10:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%236a8f92%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-31",
+   "score": 26,
+   "line": "Moncton apartment portfolio trades; sample figure $372M.",
+   "title": "Moncton apartment portfolio trades",
+   "sources": [
+    "UrbanToronto"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-31",
+   "paywalled": false,
+   "published": "2026-12-11T11:00:00+00:00",
+   "image": null,
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  },
+  {
+   "story_id": "demo-32",
+   "score": 24,
+   "line": "Edmonton downtown hotel refinanced; sample figure $446M.",
+   "title": "Edmonton downtown hotel refinanced",
+   "sources": [
+    "Storeys"
+   ],
+   "outside": false,
+   "url": "https://example.com/story-32",
+   "paywalled": false,
+   "published": "2026-12-11T12:00:00+00:00",
+   "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27360%27%3E%3Crect%20width%3D%27600%27%20height%3D%27360%27%20fill%3D%27%235f7a5a%27/%3E%3Ctext%20x%3D%2724%27%20y%3D%2760%27%20font-family%3D%27Georgia%27%20font-size%3D%2734%27%20fill%3D%27white%27%3EPhoto%3C/text%3E%3C/svg%3E",
+   "outlets": [
+    [
+     "example.com",
+     "Example Outlet"
+    ]
+   ]
+  }
+ ],
+ "left_out": "Harbourline's special distribution and NCIB renewal",
+ "check_note": "Demo data: 412 items reviewed from 24 sources and 16 searches; day-after check found 1 item missed yesterday.",
+ "coverage": {
+  "sources_ok": [
+   "RENX",
+   "Storeys",
+   "UrbanToronto",
+   "Bisnow"
+  ],
+  "failures": [
+   "Calgary Herald business, Financial Post: returned a web page, not a feed (blocked or moved)"
+  ],
+  "gathered": 412,
+  "candidates": 188,
+  "discovery_queries": 0,
+  "outside_items": 61,
+  "missed_checked": 37,
+  "source_changes": []
+ }
+}
