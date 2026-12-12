@@ -31,7 +31,8 @@ let currentDay = null;    // its date
 let filter = TODAY;       // chip selected
 let observer = null;
 let readerOpen = false;
-let catchup = null;       // {forDay, items}: earlier editions' stories not yet opened
+let catchup = null;
+let runStatus = null;     // archive/status.json: did the last morning run work?       // {forDay, items}: earlier editions' stories not yet opened
 
 // ---------- small helpers ----------
 function loadJSON(key, fallback) {
@@ -334,7 +335,10 @@ function renderDay(d, day) {
 
   const feed = h("div", { class: "feed" });
   if (filter === TODAY) todayFeed(d, feed);
-  else if (filter === MORE) moreFeed(feed, d.more || [], "More Stories", "Everything else worth a look, most relevant first.");
+  else if (filter === MORE) {
+    feed.append(h("div", { class: "catchup-slot" }, catchupBlock(day, false)));
+    moreFeed(feed, d.more || [], "More Stories", "Everything else worth a look, most relevant first.");
+  }
   else if (filter === CATCH) feed.append(catchupBlock(day, true));
   else sectionFeed(d, feed, filter);
 
@@ -375,7 +379,21 @@ function masthead(d, day) {
       (d.generated_at ? " · " + fmtTime(d.generated_at) : "") + (d.quiet_day ? " · Quiet day" : "")));
 }
 
+function runAlert(d, day) {
+  // The run failed after this edition was made: say so, so a missing morning is never silent.
+  if (!runStatus || runStatus.status !== "failed" || !index || index.days[0].date !== day) return null;
+  const madeAt = new Date(d.generated_at || day + "T23:59:59");
+  const failedAt = new Date(runStatus.at);
+  if (!(failedAt > madeAt)) return null;
+  return h("div", { class: "card alert" },
+    h("div", { class: "alert-head" }, icon("alert", "ico tiny"),
+      `The ${failedAt.toLocaleDateString("en-CA", { weekday: "long" })} morning run didn't finish`),
+    h("p", {}, `You're seeing the last edition that did, from ${fmtWeekday(day)}. ${runStatus.reason ? "Reason: " + runStatus.reason : ""}`));
+}
+
 function todayFeed(d, feed) {
+  const alert = runAlert(d, currentDay);
+  if (alert) feed.append(alert);
   const top = topIds(d);
   const byId = Object.fromEntries(allStories(d).map((s) => [s.story_id, s]));
   feed.append(heading("Top Stories", { accent: true }));
@@ -757,7 +775,11 @@ async function start(keepDay) {
     if (current) { renderDay(current, currentDay); toast("Offline. Showing the last copy."); return; }
     emptyState("Could not reach GitHub. Check your connection."); return;
   }
-  if (!index.days || !index.days.length) { emptyState("No editions yet."); return; }
+  try { runStatus = JSON.parse(await getFile("archive/status.json")); } catch { runStatus = null; }
+  if (!index.days || !index.days.length) {
+    emptyState(runStatus && runStatus.status === "failed" ? "The first run didn't finish. Reason: " + runStatus.reason : "No editions yet.");
+    return;
+  }
   const day = keepDay && index.days.some((x) => x.date === keepDay) ? keepDay : index.days[0].date;
   try { await loadDay(day); }
   catch { emptyState("Could not load the edition."); }
