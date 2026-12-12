@@ -1,6 +1,6 @@
 // Offline shell. Network first so updates arrive; the cached copy is only a fallback.
 // News data (api.github.com) is never cached here; the app keeps its own copy of the last day.
-const CACHE = "mr-shell-v7";
+const CACHE = "mr-shell-v8";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-180.png?v=7"];
 
 self.addEventListener("install", (e) => {
