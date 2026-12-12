@@ -26,6 +26,16 @@ const far  = layer('#4C8282', 150, 250, 36, 62, 0.93, [], 11);
 const mid  = layer('#33696D', 90, 200, 40, 70, 0.86, [[376,446]], 23);
 const near = layer('#1F4F56', 40, 120, 44, 78, 0.72, [[370,452]], 37);
 
+const cn = ` <!-- CN Tower -->
+ <g fill="#17424A">
+  <path d="M394 ${BASE} L402 452 L418 452 L426 ${BASE} Z"/>
+  <path d="M380 444 Q410 420 440 444 L446 460 Q410 478 374 460 Z"/>
+  <rect x="405" y="352" width="10" height="96"/>
+  <ellipse cx="410" cy="352" rx="15" ry="9"/>
+  <path d="M406 344 L408 214 L412 214 L414 344 Z"/>
+ </g>
+ <rect x="378" y="452" width="64" height="5" fill="#F4D7A8" opacity=".9"/>
+`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EFE2"/><stop offset=".55" stop-color="#F4DFC8"/><stop offset="1" stop-color="#EDC7A6"/></linearGradient>
@@ -44,21 +54,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  <path d="M-20 720 C120 670 230 680 340 700 C460 722 560 672 690 690 C820 708 920 670 1044 692 L1044 800 L-20 800 Z" fill="#63958F"/>
  ${far}
  ${mid}
- <!-- CN Tower -->
- <g fill="#17424A">
-  <path d="M394 ${BASE} L402 452 L418 452 L426 ${BASE} Z"/>
-  <path d="M380 444 Q410 420 440 444 L446 460 Q410 478 374 460 Z"/>
-  <rect x="405" y="352" width="10" height="96"/>
-  <ellipse cx="410" cy="352" rx="15" ry="9"/>
-  <path d="M406 344 L408 214 L412 214 L414 344 Z"/>
- </g>
- <rect x="378" y="452" width="64" height="5" fill="#F4D7A8" opacity=".9"/>
+ ${cn}
  ${near}
  <!-- shoreline + water -->
  <rect x="-10" y="766" width="1044" height="14" rx="7" fill="#17424A"/>
  <rect x="0" y="780" width="1024" height="244" fill="url(#water)"/>
- <g opacity=".14" fill="#17424A"><path d="M394 780 L426 780 L418 990 L402 990 Z"/></g>
- <g clip-path="url(#wclip)"><g transform="translate(0 1552) scale(1 -1)" opacity=".13">${far}${mid}${near}</g></g>
+ 
+ <g clip-path="url(#wclip)"><g transform="translate(0 1210.6) scale(1 -0.56)" opacity=".15">${far}${mid}${cn}${near}</g></g>
  <g stroke="#FBF4E8" stroke-width="8" stroke-linecap="round" opacity=".85">
   <path d="M70 830 H210 M470 846 H610 M690 826 H830 M880 870 H970 M120 900 H260 M560 920 H700 M240 966 H360 M760 958 H880 M470 990 H580"/>
  </g>
