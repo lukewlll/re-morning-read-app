@@ -337,10 +337,10 @@ async function start() {
     index = JSON.parse(await getFile("archive/index.json"));
   } catch (e) {
     if (e instanceof KeyError) { showSetup("GitHub refused the saved key. It may have expired or been revoked: paste a new one."); return; }
-    if (e instanceof MissingError) { status("No editions yet. The first real morning run will put one here.", "status"); return; }
+    if (e instanceof MissingError) { status("No editions yet. The first real morning run will put one here. Tap ↻ to check again.", "status"); $refresh.hidden = false; return; }
     status("Could not reach GitHub. Pull down or tap ↻ to try again.", "status error"); $refresh.hidden = false; return;
   }
-  if (!index.days || !index.days.length) { status("No editions yet."); return; }
+  if (!index.days || !index.days.length) { status("No editions yet. Tap ↻ to check again."); $refresh.hidden = false; return; }
   $day.replaceChildren(...index.days.map((x) => h("option", { value: x.date }, fmtShort(x.date + "T12:00:00") + (x === index.days[0] ? " (latest)" : ""))));
   $day.hidden = false; $refresh.hidden = false;
   $day.value = index.days[0].date;
