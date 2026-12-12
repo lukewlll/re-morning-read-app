@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#F8EFE2"/><stop offset=".55" stop-color="#F4DFC8"/><stop offset="1" stop-color="#EDC7A6"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F0B48F" stop-opacity=".55"/><stop offset="1" stop-color="#F0B48F" stop-opacity="0"/></radialGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4D7CE"/><stop offset="1" stop-color="#7FB3A9"/></linearGradient>
+  <linearGradient id="mback" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C3B8"/><stop offset="1" stop-color="#8FAFA3"/></linearGradient>
+  <clipPath id="below"><rect x="0" y="750" width="1024" height="274"/></clipPath>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#sky)"/>
+ <circle cx="712" cy="292" r="250" fill="url(#glow)"/>
+ <circle cx="712" cy="292" r="92" fill="#E39C76"/>
+ <!-- back range with snow -->
+ <path d="M-20 640 L120 440 L190 510 L330 290 L470 480 L610 360 L690 440 L810 320 L930 470 L1044 410 L1044 780 L-20 780 Z" fill="url(#mback)"/>
+ <path d="M330 290 L384 356 L362 350 L346 372 L326 346 L302 368 L278 352 Z M610 360 L654 410 L634 404 L620 422 L602 404 L586 416 L570 404 Z M810 320 L860 374 L838 368 L824 386 L806 368 L788 382 L772 368 Z M120 440 L160 494 L140 488 L124 504 L108 488 L90 496 Z" fill="#FBF6EC"/>
+ <g transform="translate(0,40)">
+ <!-- middle range -->
+ <path d="M-20 660 L90 560 L200 610 L300 500 L410 590 L500 540 L600 610 L700 530 L820 610 L930 545 L1044 600 L1044 680 L-20 680 Z" fill="#6E9A92"/>
+ <!-- foothills -->
+ <path d="M-20 700 C120 640 220 650 330 676 C450 700 560 640 690 660 C820 680 920 640 1044 664 L1044 742 L-20 742 Z" fill="#4C8480"/>
+ <!-- back buildings -->
+ <g fill="#3B7174">
+  <rect x="150" y="600" width="70" height="142"/><rect x="236" y="560" width="64" height="182"/>
+  <rect x="604" y="572" width="66" height="170"/><rect x="760" y="600" width="70" height="142"/>
+  <rect x="842" y="630" width="64" height="112"/>
+ </g>
+ <!-- front skyline -->
+ <g fill="#21535A">
+  <rect x="96" y="652" width="78" height="90"/>
+  <rect x="186" y="612" width="80" height="130"/>
+  <rect x="278" y="520" width="84" height="222"/>
+  <path d="M374 742 V470 L424 444 L474 470 V742 Z"/>
+  <rect x="540" y="540" width="78" height="202"/>
+  <rect x="630" y="604" width="86" height="138"/>
+  <rect x="728" y="560" width="74" height="182"/>
+  <rect x="814" y="646" width="88" height="96"/>
+ </g>
+ <!-- tower: slim shaft, pod, flame -->
+ <path d="M496 742 L504 448 L520 448 L528 742 Z" fill="#1B464D"/>
+ <path d="M478 452 Q512 424 546 452 L552 470 Q512 488 472 470 Z" fill="#D98B68"/>
+ <rect x="472" y="466" width="80" height="8" fill="#1B464D"/>
+ <path d="M508 426 V392 M516 426 V392" stroke="#1B464D" stroke-width="7"/>
+ <path d="M512 352 C524 366 524 378 512 390 C500 378 500 366 512 352 Z" fill="#E39C76"/>
+ <!-- warm windows -->
+ <g fill="#F4D7A8">
+  <rect x="296" y="548" width="14" height="18"/><rect x="330" y="548" width="14" height="18"/><rect x="296" y="584" width="14" height="18"/><rect x="330" y="620" width="14" height="18"/><rect x="296" y="656" width="14" height="18"/>
+  <rect x="394" y="496" width="14" height="18"/><rect x="440" y="532" width="14" height="18"/><rect x="394" y="568" width="14" height="18"/><rect x="440" y="604" width="14" height="18"/><rect x="394" y="640" width="14" height="18"/>
+  <rect x="558" y="566" width="14" height="18"/><rect x="588" y="602" width="14" height="18"/><rect x="558" y="638" width="14" height="18"/>
+  <rect x="746" y="586" width="14" height="18"/><rect x="772" y="622" width="14" height="18"/><rect x="746" y="658" width="14" height="18"/>
+  <rect x="204" y="636" width="14" height="18"/><rect x="234" y="672" width="14" height="18"/>
+  <rect x="652" y="630" width="14" height="18"/><rect x="684" y="666" width="14" height="18"/>
+ </g>
+ <!-- shoreline -->
+ <rect x="-10" y="736" width="1044" height="14" rx="7" fill="#1B464D"/>
+ </g>
+ <!-- water + soft reflection -->
+ <rect x="0" y="788" width="1024" height="236" fill="url(#water)"/>
+ <g clip-path="url(#below)" opacity=".16" fill="#1B464D" transform="translate(0,40)">
+  <rect x="278" y="750" width="84" height="150"/><path d="M374 750 V930 L424 950 L474 930 V750 Z"/><rect x="540" y="750" width="78" height="140"/><rect x="728" y="750" width="74" height="120"/><rect x="186" y="750" width="80" height="90"/><rect x="496" y="750" width="32" height="200"/>
+ </g>
+ <g stroke="#FBF4E8" stroke-width="10" stroke-linecap="round" opacity=".9">
+  <path d="M110 840 H250 M340 876 H470 M610 852 H770 M160 930 H270 M570 922 H700 M810 900 H910 M300 980 H400"/>
+ </g>
+</svg>

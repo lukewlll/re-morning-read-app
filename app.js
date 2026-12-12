@@ -9,8 +9,12 @@ const PAGE = 10;                       // ranked stories revealed per scroll
 const CFG_KEY = "mr.config";
 const TAPS_KEY = "mr.taps";
 const CACHE_PREFIX = "mr.cache.";
+const READ_KEY = "mr.read";
 const TODAY = "__today";
 const MORE = "__more";
+const CATCH = "__catchup";
+const CATCHUP_DAYS = 7;                // how far back Catch Up looks
+const CATCHUP_MAX = 25;
 
 const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");
@@ -27,6 +31,7 @@ let currentDay = null;    // its date
 let filter = TODAY;       // chip selected
 let observer = null;
 let readerOpen = false;
+let catchup = null;       // {forDay, items}: earlier editions' stories not yet opened
 
 // ---------- small helpers ----------
 function loadJSON(key, fallback) {
@@ -137,7 +142,11 @@ function picture(src, cls) {
 class KeyError extends Error {}
 class MissingError extends Error {}
 
-async function getFile(path) {
+async function getFile(path, immutable) {
+  if (immutable && !DEMO) {
+    const cached = localStorage.getItem(CACHE_PREFIX + path);   // past days never change
+    if (cached !== null) return cached;
+  }
   if (DEMO) {
     const name = path === "archive/index.json" ? "index.json" : path.split("/").pop();
     const r = await fetch("demo/" + name, { cache: "no-store" });
@@ -182,11 +191,25 @@ function b64(text) {
   return btoa(bin);
 }
 
-function tapOf(story) { return loadJSON(TAPS_KEY, {})[`${currentDay}:${story.story_id}`] || null; }
+function dayOf(story) { return story._day || currentDay; }
+function tapOf(story) { return loadJSON(TAPS_KEY, {})[`${dayOf(story)}:${story.story_id}`] || null; }
+
+// Stories opened on this phone, so Catch Up can skip them. Kept for 30 days.
+function readMap() { return loadJSON(READ_KEY, {}); }
+function isRead(s) { return Boolean(readMap()[s.story_id]); }
+function markRead(s) {
+  const m = readMap();
+  if (m[s.story_id]) return;
+  m[s.story_id] = Date.now();
+  const cutoff = Date.now() - 30 * 864e5;
+  for (const k of Object.keys(m)) if (m[k] < cutoff) delete m[k];
+  saveJSON(READ_KEY, m);
+  document.querySelectorAll(".card[data-id]").forEach((c) => { if (c.dataset.id === s.story_id) c.classList.add("read"); });
+}
 
 async function saveTap(kind, story) {
   const taps = loadJSON(TAPS_KEY, {});
-  taps[`${currentDay}:${story.story_id}`] = kind;
+  taps[`${dayOf(story)}:${story.story_id}`] = kind;
   saveJSON(TAPS_KEY, taps);
   if (DEMO) return true;
   const at = new Date().toISOString();
@@ -194,7 +217,7 @@ async function saveTap(kind, story) {
   const body = {
     message: `App feedback: ${kind}`,
     branch: "main",
-    content: b64(JSON.stringify({ kind, at, edition: currentDay, story_id: story.story_id,
+    content: b64(JSON.stringify({ kind, at, edition: dayOf(story), story_id: story.story_id,
                                   title: story.title || story.line, sources: story.sources || [],
                                   outlets: story.outlets || [] }, null, 1)),
   };
@@ -211,7 +234,7 @@ async function sendTap(kind, story, onDone) {
   const ok = await saveTap(kind, story).catch(() => false);
   if (ok) toast(kind === "more" ? "Saved: more like this" : "Saved: less like this");
   else {
-    const taps = loadJSON(TAPS_KEY, {}); delete taps[`${currentDay}:${story.story_id}`]; saveJSON(TAPS_KEY, taps);
+    const taps = loadJSON(TAPS_KEY, {}); delete taps[`${dayOf(story)}:${story.story_id}`]; saveJSON(TAPS_KEY, taps);
     toast("Not saved. Check your connection and try again.");
   }
   if (onDone) onDone(ok);
@@ -229,7 +252,8 @@ function findStory(id) {
   if (!current) return null;
   return allStories(current).find((s) => s.story_id === id) ||
          (current.missed_yesterday || []).find((s) => s.story_id === id) ||
-         (current.more || []).find((s) => s.story_id === id) || null;
+         (current.more || []).find((s) => s.story_id === id) ||
+         ((catchup && catchup.items) || []).find((s) => s.story_id === id) || null;
 }
 
 // ---------- cards ----------
@@ -237,6 +261,7 @@ function metaLine(s, withTime) {
   const parts = h("div", { class: "meta" });
   const when = withTime ? fmtFull(s.published) : (fmtShort(s.published) || s.date || "");
   if (when) parts.append(h("span", {}, when));
+  if (s._day) parts.append(h("span", { class: "tag when" }, dayDate(s._day).toLocaleDateString("en-CA", { weekday: "short" }) + "'s edition"));
   if (s.outside) parts.append(h("span", { class: "tag accent" }, "Outside your list"));
   if (s.paywalled) parts.append(h("span", { class: "tag" }, icon("lock", "ico tiny"), "Paywalled"));
   return parts;
@@ -254,6 +279,8 @@ function moreButton(s) {
 }
 
 function openable(el, s) {
+  el.dataset.id = s.story_id;
+  if (isRead(s)) el.classList.add("read");
   el.setAttribute("role", "button");
   el.setAttribute("tabindex", "0");
   el.addEventListener("click", () => openReader(s));
@@ -286,7 +313,7 @@ function rowCard(s, small) {
 }
 
 function heading(text, opts = {}) {
-  return h("div", { class: "sec-head" + (opts.accent ? " accent" : "") },
+  return h("div", { class: "sec-head" + (opts.accent ? " accent" : "") + (opts.teal ? " teal" : "") },
     h("h2", {}, text, opts.link ? icon("chev", "ico chev") : null),
     opts.sub ? h("p", { class: "sub" }, opts.sub) : null);
 }
@@ -297,15 +324,18 @@ function renderDay(d, day) {
   if (observer) observer.disconnect();
   const chipList = [[TODAY, "Today"], ...d.sections.map((s) => [s.name, s.name])];
   if ((d.more || []).length) chipList.push([MORE, "More stories"]);
+  if (catchupItems(day).length) chipList.splice(1, 0, [CATCH, "Catch up"]);
   if (!chipList.some(([k]) => k === filter)) filter = TODAY;
   const chips = h("nav", { class: "chips", "aria-label": "Categories" });
   for (const [key, label] of chipList) {
-    chips.append(h("button", { class: "chip-btn" + (filter === key ? " on" : ""), onclick: () => pick(key) }, label));
+    chips.append(h("button", { class: "chip-btn" + (filter === key ? " on" : ""), "data-k": key === CATCH ? "catch" : null,
+                               onclick: () => pick(key) }, label));
   }
 
   const feed = h("div", { class: "feed" });
   if (filter === TODAY) todayFeed(d, feed);
   else if (filter === MORE) moreFeed(feed, d.more || [], "More Stories", "Everything else worth a look, most relevant first.");
+  else if (filter === CATCH) feed.append(catchupBlock(day, true));
   else sectionFeed(d, feed, filter);
 
   $main.replaceChildren(masthead(d, day), chips, feed);
@@ -366,6 +396,7 @@ function todayFeed(d, feed) {
     rest.forEach((s) => feed.append(rowCard(s)));
   }
 
+  feed.append(h("div", { class: "catchup-slot" }, catchupBlock(currentDay, false)));
   if ((d.more || []).length) moreFeed(feed, d.more, "More Stories", `${d.more.length} more, ranked by relevance to you.`);
   feed.append(coverage(d));
 }
@@ -399,6 +430,66 @@ function moreFeed(feed, items, title, sub) {
   observer = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) reveal(); },
                                       { rootMargin: "600px" });
   setTimeout(() => sentinel.isConnected && observer.observe(sentinel), 400);
+}
+
+// ---------- catch up: earlier editions' stories you haven't opened ----------
+function catchupItems(day) {
+  if (!catchup || catchup.forDay !== day) return [];
+  return catchup.items.filter((s) => !isRead(s)).slice(0, CATCHUP_MAX);
+}
+
+function catchupBlock(day, all) {
+  if (!catchup || catchup.forDay !== day || !catchup.days) return h("div");
+  const items = catchupItems(day);
+  const span = catchup.days === 1 ? "the last edition" : `the last ${catchup.days} editions`;
+  if (!items.length) {
+    return h("div", { class: "caught-up" }, icon("check", "ico tiny"), `You're caught up: you've opened every story from ${span}.`);
+  }
+  const box = h("div", {}, heading("Catch Up", { teal: true, sub: `Stories from ${span} you haven't opened, top stories first.` }));
+  const list = h("div", { class: "more-list" });
+  const first = all ? items.length : 5;
+  items.slice(0, first).forEach((s) => list.append(rowCard(s, true)));
+  box.append(list);
+  if (items.length > first) {
+    const btn = h("button", { class: "pill wide" }, `Show ${items.length - first} more from earlier days`);
+    btn.addEventListener("click", () => { items.slice(first).forEach((s) => list.append(rowCard(s, true))); btn.remove(); });
+    box.append(btn);
+  }
+  return box;
+}
+
+async function loadCatchUp(day) {
+  if (!index || !index.days.length || index.days[0].date !== day) return;   // only for the latest edition
+  if (catchup && catchup.forDay === day) return;
+  const cutoff = dayDate(day).getTime() - CATCHUP_DAYS * 864e5;
+  const past = index.days.filter((x) => x.date < day && dayDate(x.date).getTime() >= cutoff);
+  const today = current;
+  const shown = new Set([...allStories(today), ...(today.missed_yesterday || []), ...(today.more || [])].map((s) => s.story_id));
+  const days = await Promise.all(past.map((x) => getFile(x.file, true).then(JSON.parse).catch(() => null)));
+  const tops = [], rest = [];
+  past.forEach((entry, i) => {
+    const d = days[i];
+    if (!d) return;
+    const top = topIds(d);
+    const byId = Object.fromEntries(allStories(d).map((s) => [s.story_id, s]));
+    const add = (s, bucket) => {
+      if (!s || shown.has(s.story_id)) return;
+      shown.add(s.story_id);
+      bucket.push({ ...s, _day: entry.date });
+    };
+    top.forEach((id) => add(byId[id], tops));
+    (d.missed_yesterday || []).forEach((s) => add(s, tops));
+    allStories(d).forEach((s) => add(s, rest));
+  });
+  catchup = { forDay: day, items: [...tops, ...rest], days: days.filter(Boolean).length };
+  if (currentDay !== day || !current) return;
+  const slot = $main.querySelector(".catchup-slot");
+  if (slot) slot.replaceChildren(catchupBlock(day, false));
+  const chips = $main.querySelector(".chips");
+  if (chips && catchupItems(day).length && !chips.querySelector("[data-k=catch]")) {
+    const chip = h("button", { class: "chip-btn", "data-k": "catch", onclick: () => pick(CATCH) }, "Catch up");
+    chips.insertBefore(chip, chips.children[1] || null);
+  }
 }
 
 function coverage(d) {
@@ -454,6 +545,7 @@ function renderGathered(md) {
 // ---------- reader (story page) ----------
 function openReader(s, fromHistory) {
   if (!s) return;
+  markRead(s);
   const url = safeUrl(s.url);
   const name = publisher(s) || "the source";
   const chosen = tapOf(s);
@@ -498,6 +590,7 @@ function openReader(s, fromHistory) {
       h("h1", { class: "reader-title" }, s.title || s.line),
       metaLine(s, true),
       s.why_missed ? h("p", { class: "why" }, "Missed yesterday: " + s.why_missed) : null,
+      s._day ? h("p", { class: "small" }, `From the ${fmtWeekday(s._day)}, ${fmtLong(s._day)} edition.`) : null,
       summary.length ? h("section", { class: "card summary" },
         h("div", { class: "label" }, "Summary"),
         h("ul", {}, summary.map((b) => h("li", {}, b))),
@@ -624,6 +717,10 @@ function showSettings() {
       h("div", { class: "kv" }, h("span", {}, "Repo"), h("span", {}, config ? config.repo : "(demo)")),
       config ? h("div", { class: "kv" }, h("span", {}, "Key"), h("span", {}, masked)) : null),
     h("button", { class: "pill wide solid", onclick: () => start(currentDay) }, "Back to the news"),
+    config ? h("button", { class: "pill wide", onclick: () => {
+      navigator.clipboard.writeText(config.token).then(() => toast("Key copied"), () => toast("Couldn't copy. Use Replace key instead."));
+    } }, "Copy key") : null,
+    h("p", { class: "small" }, "To get a new app icon: tap Copy key, delete Morning Read from your Home Screen, open the app's link in Safari, tap Share, then Add to Home Screen, and paste the key when asked."),
     h("button", { class: "pill wide", onclick: () => showSetup() }, "Replace key"),
     h("button", { class: "pill wide danger", onclick: () => {
       localStorage.removeItem(CFG_KEY);
@@ -636,9 +733,11 @@ function showSettings() {
 // ---------- flow ----------
 async function loadDay(date) {
   const entry = index.days.find((x) => x.date === date) || index.days[0];
-  const d = JSON.parse(await getFile(entry.file));
+  const latest = entry === index.days[0];
+  const d = JSON.parse(await getFile(entry.file, !latest));
   renderDay(d, entry.date);
   window.scrollTo(0, 0);
+  if (latest) loadCatchUp(entry.date).catch(() => {});
 }
 
 function emptyState(msg) {
@@ -666,6 +765,7 @@ async function start(keepDay) {
 
 async function refresh() {
   $ptr.classList.add("spin");
+  catchup = null;
   const latestBefore = index && index.days[0] && index.days[0].date;
   const viewing = currentDay && currentDay !== latestBefore ? currentDay : null;
   await start(viewing);
