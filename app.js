@@ -10,6 +10,9 @@ const CFG_KEY = "mr.config";
 const TAPS_KEY = "mr.taps";
 const CACHE_PREFIX = "mr.cache.";
 const READ_KEY = "mr.read";
+const ASK_KEY = "mr.ask";
+const ASK_POLL_MS = 5000;               // how often to look for Claude's answer while one is pending
+const ASK_GIVE_UP_MS = 10 * 60 * 1000;
 const TODAY = "__today";
 const MORE = "__more";
 const CATCH = "__catchup";
@@ -70,6 +73,7 @@ const ICONS = {
   chevdown: "M6 9l6 6 6-6",
   check: "M5 12l5 5 9-10",
   alert: "M12 8v5M12 16.5h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
+  send: "M12 19V5M6 11l6-6 6 6",
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 };
 function icon(name, cls = "ico") {
@@ -222,13 +226,128 @@ async function saveTap(kind, story) {
                                   title: story.title || story.line, sources: story.sources || [],
                                   outlets: story.outlets || [] }, null, 1)),
   };
-  const r = await fetch(`https://api.github.com/repos/${config.repo}/contents/${name}`, {
+  return putFile(name, body);
+}
+
+async function putFile(path, body) {
+  const r = await fetch(`https://api.github.com/repos/${config.repo}/contents/${path}`, {
     method: "PUT",
     headers: { Authorization: `Bearer ${config.token}`, Accept: "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   return r.ok;
+}
+
+// ---------- ask Claude about an article ----------
+// The question is saved to questions/<id>.json in the private repo; a GitHub Actions job answers it
+// into answers/<id>.json with the subscription's Claude, and the app picks the answer up.
+let askBoxEl = null;
+let askTimer = null;
+
+function threads() { return loadJSON(ASK_KEY, {}); }
+function threadKey(s) { return `${dayOf(s)}:${s.story_id}`; }
+function getThread(s) { return threads()[threadKey(s)] || []; }
+function updateThreads(fn) {
+  const all = threads();
+  fn(all);
+  const keys = Object.keys(all);
+  if (keys.length > 80) keys.slice(0, keys.length - 80).forEach((k) => delete all[k]);   // keep the newest threads
+  saveJSON(ASK_KEY, all);
+}
+function patchTurn(id, patch) {
+  updateThreads((all) => { for (const t of Object.values(all)) for (const turn of t) if (turn.id === id) Object.assign(turn, patch); });
+}
+
+function answerEl(text) {
+  const box = h("div", { class: "bubble a" }, h("div", { class: "who" }, "Claude"));
+  for (const block of String(text).split(/\n\s*\n/)) {
+    const lines = block.split("\n").filter((l) => l.trim());
+    if (!lines.length) continue;
+    if (lines.every((l) => /^\s*[-•]\s+/.test(l))) box.append(h("ul", {}, lines.map((l) => h("li", {}, l.replace(/^\s*[-•]\s+/, "")))));
+    else lines.forEach((l) => /^\s*[-•]\s+/.test(l)
+      ? box.append(h("ul", {}, h("li", {}, l.replace(/^\s*[-•]\s+/, "")))) : box.append(h("p", {}, l)));
+  }
+  return box;
+}
+
+function askBox(s) {
+  const wrap = h("section", { class: "card ask" });
+  const log = h("div", { class: "ask-log" });
+  const input = h("textarea", { rows: "1", maxlength: "2000", enterkeyhint: "send", "aria-label": "Ask Claude about this article" });
+  const send = h("button", { class: "ask-send", "aria-label": "Send" }, icon("send"));
+  const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 160) + "px"; };
+  input.addEventListener("input", () => { grow(); render(true); });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
+  send.addEventListener("click", submit);
+
+  function render(inputOnly) {
+    const t = getThread(s);
+    const busy = t.some((x) => !x.a && !x.error);
+    if (!inputOnly) {
+      log.replaceChildren(...t.flatMap((turn) => [
+        h("div", { class: "bubble q" }, turn.q),
+        turn.a ? answerEl(turn.a)
+          : turn.error ? h("div", { class: "bubble a err" }, h("div", { class: "who" }, "Claude"), turn.error)
+          : h("div", { class: "bubble a pending" }, h("span", { class: "typing" }, h("i"), h("i"), h("i")),
+              "Reading the article… usually 1 to 2 minutes. You can keep reading."),
+      ]));
+      log.hidden = !t.length;
+    }
+    input.disabled = busy;
+    input.placeholder = busy ? "Waiting for Claude…" : t.length ? "Ask a follow-up…" : "Ask Claude about this article…";
+    send.disabled = busy || !input.value.trim();
+  }
+
+  async function submit() {
+    const text = input.value.trim();
+    if (!text || getThread(s).some((x) => !x.a && !x.error)) return;
+    const id = `${dayOf(s)}-${s.story_id}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.replace(/[^A-Za-z0-9_-]/g, "");
+    const history = getThread(s).filter((x) => x.a).slice(-10).map((x) => ({ q: x.q, a: x.a }));
+    updateThreads((all) => { (all[threadKey(s)] = all[threadKey(s)] || []).push({ id, q: text, at: Date.now() }); });
+    input.value = ""; grow(); render();
+    let ok = false;
+    if (DEMO) {
+      ok = true;
+      setTimeout(() => { patchTurn(id, { a: "This is the demo, so no real question was sent. In the app, Claude answers from the article and its summary, says when the article doesn't cover something, and marks its own math.\n\n- Answers usually take 1 to 2 minutes\n- Follow-up questions keep the conversation" }); refreshAsk(); }, 2500);
+    } else {
+      const q = { id, day: dayOf(s), story_id: s.story_id, title: s.title || s.line, question: text, history, at: new Date().toISOString() };
+      ok = await putFile(`questions/${id}.json`, { message: "Question from the reader app", branch: "main", content: b64(JSON.stringify(q, null, 1)) }).catch(() => false);
+    }
+    if (!ok) patchTurn(id, { error: "Couldn't send that. Check your connection and try again." });
+    render();
+    if (ok && !DEMO) pollAnswers();
+  }
+
+  wrap.append(log, h("div", { class: "ask-row" }, input, send));
+  wrap.refresh = () => render();
+  render();
+  return wrap;
+}
+
+function refreshAsk() { if (askBoxEl && askBoxEl.isConnected) askBoxEl.refresh(); }
+
+async function pollAnswers() {
+  clearTimeout(askTimer);
+  if (DEMO || !config) return;
+  let waiting = false;
+  for (const [key, t] of Object.entries(threads())) {
+    for (const turn of t) {
+      if (turn.a || turn.error) continue;
+      if (Date.now() - turn.at > ASK_GIVE_UP_MS) {
+        patchTurn(turn.id, { error: "No answer after 10 minutes. GitHub may be slow or the Ask Claude job failed; try asking again." });
+        continue;
+      }
+      try {
+        const r = JSON.parse(await getFile(`answers/${turn.id}.json`));
+        patchTurn(turn.id, r.answer ? { a: r.answer } : { error: r.error || "Claude couldn't answer that." });
+        const open = askBoxEl && askBoxEl.isConnected && askBoxEl.dataset.key === key;
+        if (!open) toast("Claude answered your question");
+      } catch { waiting = true; }        // not answered yet
+    }
+  }
+  refreshAsk();
+  if (waiting && !document.hidden) askTimer = setTimeout(pollAnswers, ASK_POLL_MS);
 }
 
 async function sendTap(kind, story, onDone) {
@@ -596,6 +715,8 @@ function openReader(s, fromHistory) {
         url ? h("a", { class: "pill", href: url, target: "_blank", rel: "noopener noreferrer" }, `Open at ${name}`, icon("out", "ico tiny")) : null);
 
   const backLabel = filter !== TODAY && filter !== MORE ? filter : "Today";
+  askBoxEl = askBox(s);
+  askBoxEl.dataset.key = threadKey(s);
   const page = h("div", { class: "reader-page" },
     h("div", { class: "reader-bar" },
       h("button", { class: "back", onclick: () => closeReader() }, icon("back"), h("span", {}, backLabel)),
@@ -614,6 +735,7 @@ function openReader(s, fromHistory) {
         h("ul", {}, summary.map((b) => h("li", {}, b))),
         s.address ? h("p", { class: "address" }, icon("pin", "ico tiny"), s.address) : null,
         (s.sources || []).length > 1 ? h("p", { class: "small" }, "Reported by " + s.sources.join(", ")) : null) : null,
+      askBoxEl,
       fb,
       article,
       url && paras.length ? h("a", { class: "pill wide solid", href: url, target: "_blank", rel: "noopener noreferrer" },
@@ -817,6 +939,7 @@ async function refresh() {
 // Refresh when reopened after a while (the app stays in memory on iPhone).
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) pollAnswers();
   if (document.hidden) hiddenAt = Date.now();
   else if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && (config || DEMO) && !readerOpen) refresh();
 });
@@ -824,4 +947,4 @@ document.addEventListener("visibilitychange", () => {
 if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (DEMO) document.body.classList.add("demo");
 history.replaceState(null, "");
-start();
+start().then(() => pollAnswers());
