@@ -6,10 +6,23 @@ const fs = require('fs');
 const path = require('path');
 const LEAF = "m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z";  // Canadian flag maple leaf, about 3720 x 4030 units
 
-const SNOWCAPS = process.env.SNOWCAPS === '1';  // off: cleaner
+const SNOWCAPS = process.env.SNOWCAPS !== '0';  // SNOWCAPS=0 to leave them off
 const LEAF_H = 800, LEAF_X = 512, LEAF_Y = 470, GROUND = 692;
 const leaf = (fill) =>
   `<path d="${LEAF}" transform="translate(${LEAF_X} ${LEAF_Y}) scale(${(LEAF_H / 4030).toFixed(5)})" fill="${fill}"/>`;
+
+// Mountains: [x, y] points from the left foot to the right foot (the feet hide behind buildings)
+const BACK_PTS = [[340,692],[300,548],[336,520],[372,470],[404,500],[436,430],[470,476],[512,336],[550,472],[592,424],[622,494],[656,462],[690,516],[726,552],[686,692]];
+const FRONT_PTS = [[360,692],[344,600],[380,566],[414,590],[460,522],[500,562],[540,528],[586,574],[624,548],[664,590],[700,600],[680,692]];
+const poly = pts => 'M' + pts.map(p => p.join(' ')).join(' L') + 'Z';
+const BACK = poly(BACK_PTS), FRONT = poly(FRONT_PTS);
+// Snowcaps: [peak x, peak y, depth]. Each cap is a band with a ragged lower edge, clipped to the
+// back range itself, so it always follows the slopes exactly.
+// [peak x, peak y, depth, left valley x, right valley x]: each cap stays between its own valleys
+const CAPS = [[512,336,58,470,550],[436,430,24,404,470],[592,424,24,550,622],[372,470,20,336,404],[656,462,20,622,690]];
+function snow([x, y, d, l, r]) {
+  return `<path d="M${l} ${y-40} H${r} V${y+d*.8} L${x+d*.55} ${y+d*.8} L${x+d*.3} ${y+d*1.1} L${x} ${y+d*.72} L${x-d*.3} ${y+d*1.05} L${x-d*.6} ${y+d*.78} L${l} ${y+d*.78}Z"/>`;
+}
 
 // Skyline cut into the leaf: [x, width, height, kind] with kind f = flat, s = stepped, p = peaked
 // Buildings touch (each overlaps the next by 1px) so no red slivers show between them.
@@ -39,6 +52,7 @@ function svg(glyph = 1) {
   <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2C30"/><stop offset="1" stop-color="#131315"/></linearGradient>
   <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5446"/><stop offset="1" stop-color="#D8261C"/></linearGradient>
   <clipPath id="leaf">${leaf('#000')}</clipPath>
+  <clipPath id="back"><path d="${BACK}"/></clipPath>
   <!-- the skyline and everything below the shoreline are left out of the leaf (a mask, so no red edge shows) -->
   <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
    <rect width="1024" height="${GROUND}" fill="#fff"/>
@@ -50,11 +64,11 @@ function svg(glyph = 1) {
   <g mask="url(#cut)">
    ${leaf('url(#red)')}
    <g clip-path="url(#leaf)">
-    <!-- back range: tall, jagged Rockies -->
-    <path d="M100 ${GROUND} L190 540 L232 575 L300 432 L338 476 L382 398 L432 488 L470 446 L520 340 L558 402 L586 384 L640 470 L690 418 L742 366 L792 446 L828 424 L924 560 V${GROUND}Z" fill="#B8231A"/>
-    ${SNOWCAPS ? `<path d="M520 340 L494 394 L508 386 L520 400 L534 388 L548 392Z M382 398 L362 434 L374 430 L384 440 L396 424Z M742 366 L722 400 L736 394 L746 406 L760 392Z M300 432 L284 466 L296 460 L306 470 L314 460Z" fill="#FF8C7F" opacity=".85"/>` : ''}
+    <!-- back range: an arch, tallest in the middle, kept clear of the leaf's edges -->
+    <path d="${BACK}" fill="#B8231A"/>
+    ${SNOWCAPS ? `<g clip-path="url(#back)" fill="#FFE3DE">${CAPS.map(snow).join('')}</g>` : ''}
     <!-- front range: lower and darker -->
-    <path d="M100 ${GROUND} L200 556 L262 604 L340 506 L398 566 L462 488 L522 560 L590 500 L650 572 L716 516 L774 584 L846 536 L924 610 V${GROUND}Z" fill="#8E170F"/>
+    <path d="${FRONT}" fill="#8E170F"/>
    </g>
   </g>
   <rect x="190" y="722" width="644" height="34" rx="17" fill="url(#red)"/>

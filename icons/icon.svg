@@ -3,6 +3,7 @@
   <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2C30"/><stop offset="1" stop-color="#131315"/></linearGradient>
   <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5446"/><stop offset="1" stop-color="#D8261C"/></linearGradient>
   <clipPath id="leaf"><path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z" transform="translate(512 470) scale(0.19851)" fill="#000"/></clipPath>
+  <clipPath id="back"><path d="M340 692 L300 548 L336 520 L372 470 L404 500 L436 430 L470 476 L512 336 L550 472 L592 424 L622 494 L656 462 L690 516 L726 552 L686 692Z"/></clipPath>
   <!-- the skyline and everything below the shoreline are left out of the leaf (a mask, so no red edge shows) -->
   <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
    <rect width="1024" height="692" fill="#fff"/>
@@ -18,11 +19,11 @@
   <g mask="url(#cut)">
    <path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z" transform="translate(512 470) scale(0.19851)" fill="url(#red)"/>
    <g clip-path="url(#leaf)">
-    <!-- back range: tall, jagged Rockies -->
-    <path d="M100 692 L190 540 L232 575 L300 432 L338 476 L382 398 L432 488 L470 446 L520 340 L558 402 L586 384 L640 470 L690 418 L742 366 L792 446 L828 424 L924 560 V692Z" fill="#B8231A"/>
-    
+    <!-- back range: an arch, tallest in the middle, kept clear of the leaf's edges -->
+    <path d="M340 692 L300 548 L336 520 L372 470 L404 500 L436 430 L470 476 L512 336 L550 472 L592 424 L622 494 L656 462 L690 516 L726 552 L686 692Z" fill="#B8231A"/>
+    <g clip-path="url(#back)" fill="#FFE3DE"><path d="M470 296 H550 V382.4 L543.9 382.4 L529.4 399.8 L512 377.76 L494.6 396.9 L477.2 381.24 L470 381.24Z"/><path d="M404 390 H470 V449.2 L449.2 449.2 L443.2 456.4 L436 447.28 L428.8 455.2 L421.6 448.72 L404 448.72Z"/><path d="M550 384 H622 V443.2 L605.2 443.2 L599.2 450.4 L592 441.28 L584.8 449.2 L577.6 442.72 L550 442.72Z"/><path d="M336 430 H404 V486 L383 486 L378 492 L372 484.4 L366 491 L360 485.6 L336 485.6Z"/><path d="M622 422 H690 V478 L667 478 L662 484 L656 476.4 L650 483 L644 477.6 L622 477.6Z"/></g>
     <!-- front range: lower and darker -->
-    <path d="M100 692 L200 556 L262 604 L340 506 L398 566 L462 488 L522 560 L590 500 L650 572 L716 516 L774 584 L846 536 L924 610 V692Z" fill="#8E170F"/>
+    <path d="M360 692 L344 600 L380 566 L414 590 L460 522 L500 562 L540 528 L586 574 L624 548 L664 590 L700 600 L680 692Z" fill="#8E170F"/>
    </g>
   </g>
   <rect x="190" y="722" width="644" height="34" rx="17" fill="url(#red)"/>
