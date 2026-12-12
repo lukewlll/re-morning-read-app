@@ -12,14 +12,16 @@ const leaf = (fill) =>
   `<path d="${LEAF}" transform="translate(${LEAF_X} ${LEAF_Y}) scale(${(LEAF_H / 4030).toFixed(5)})" fill="${fill}"/>`;
 
 // Mountains: [x, y] points from the left foot to the right foot (the feet hide behind buildings)
-const BACK_PTS = [[340,692],[300,548],[336,520],[372,470],[404,500],[436,430],[470,476],[512,336],[550,472],[592,424],[622,494],[656,462],[690,516],[726,552],[686,692]];
-const FRONT_PTS = [[360,692],[344,600],[380,566],[414,590],[460,522],[500,562],[540,528],[586,574],[624,548],[664,590],[700,600],[680,692]];
+const BACK_PTS = [[340,692],[304,552],[326,506],[361,467],[391,432],[423,400],[462,423],[512,342],[564,421],[605,395],[642,428],[676,464],[713,503],[725,552],[690,692]];
+// middle range: its peaks sit in the back range's dips, so the troughs mostly disappear
+const MID_PTS = [[330,692],[320,598],[348,536],[402,485],[462,439],[512,464],[564,437],[624,476],[680,526],[706,598],[694,692]];
+const FRONT_PTS = [[337,692],[322,632],[382,586],[447,556],[512,568],[577,547],[650,577],[715,632],[698,692]];
 const poly = pts => 'M' + pts.map(p => p.join(' ')).join(' L') + 'Z';
-const BACK = poly(BACK_PTS), FRONT = poly(FRONT_PTS);
+const BACK = poly(BACK_PTS), MID = poly(MID_PTS), FRONT = poly(FRONT_PTS);
 // Snowcaps: [peak x, peak y, depth]. Each cap is a band with a ragged lower edge, clipped to the
 // back range itself, so it always follows the slopes exactly.
 // [peak x, peak y, depth, left valley x, right valley x]: each cap stays between its own valleys
-const CAPS = [[512,336,58,470,550],[436,430,24,404,470],[592,424,24,550,622],[372,470,20,336,404],[656,462,20,622,690]];
+const CAPS = [[512,342,46,462,564],[423,400,18,361,462],[605,395,18,564,676]];
 function snow([x, y, d, l, r]) {
   return `<path d="M${l} ${y-40} H${r} V${y+d*.8} L${x+d*.55} ${y+d*.8} L${x+d*.3} ${y+d*1.1} L${x} ${y+d*.72} L${x-d*.3} ${y+d*1.05} L${x-d*.6} ${y+d*.78} L${l} ${y+d*.78}Z"/>`;
 }
@@ -66,9 +68,10 @@ function svg(glyph = 1) {
    <g clip-path="url(#leaf)">
     <!-- back range: an arch, tallest in the middle, kept clear of the leaf's edges -->
     <path d="${BACK}" fill="#B8231A"/>
-    ${SNOWCAPS ? `<g clip-path="url(#back)" fill="#FFE3DE">${CAPS.map(snow).join('')}</g>` : ''}
-    <!-- front range: lower and darker -->
-    <path d="${FRONT}" fill="#8E170F"/>
+    ${SNOWCAPS ? `<g clip-path="url(#back)" fill="#FF8C7F" opacity=".85">${CAPS.map(snow).join('')}</g>` : ''}
+    <!-- middle and front ranges: lower and darker -->
+    <path d="${MID}" fill="#A11B13"/>
+    <path d="${FRONT}" fill="#86140D"/>
    </g>
   </g>
   <rect x="190" y="722" width="644" height="34" rx="17" fill="url(#red)"/>
