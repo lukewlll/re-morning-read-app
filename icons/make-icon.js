@@ -24,7 +24,7 @@ function layer(color, minH, maxH, minW, maxW, windows, skip, seed){
 }
 const far  = layer('#4C8282', 150, 250, 36, 62, 0.93, [], 11);
 const mid  = layer('#33696D', 90, 200, 40, 70, 0.86, [[376,446]], 23);
-const near = layer('#1F4F56', 40, 120, 44, 78, 0.72, [[370,452],[566,836]], 37);
+const near = layer('#1F4F56', 40, 120, 44, 78, 0.72, [[370,452]], 37);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  <defs>
@@ -32,6 +32,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F0B48F" stop-opacity=".6"/><stop offset="1" stop-color="#F0B48F" stop-opacity="0"/></radialGradient>
   <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4D7CE"/><stop offset="1" stop-color="#7DB1A7"/></linearGradient>
   <linearGradient id="mback" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ADC6BB"/><stop offset="1" stop-color="#93B2A6"/></linearGradient>
+ <clipPath id="wclip"><rect x="0" y="780" width="1024" height="244"/></clipPath>
  </defs>
  <rect width="1024" height="1024" fill="url(#sky)"/>
  <circle cx="752" cy="246" r="260" fill="url(#glow)"/>
@@ -53,35 +54,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
  </g>
  <rect x="378" y="452" width="64" height="5" fill="#F4D7A8" opacity=".9"/>
  ${near}
- <!-- Saddledome: saddle roof high at both tips, dipping in the middle, over a glass band and podium -->
- <path d="M584 ${BASE} V752 H816 V${BASE} Z" fill="#1F4F56"/>
- <path d="M590 752 V700 C650 734 752 732 810 692 V752 Z" fill="#2B6267"/>
- <g fill="#F4D7A8" opacity=".75"><path d="M606 740 C664 752 736 752 794 736 V744 C736 758 664 758 606 748 Z"/></g>
- <g stroke="#1F4F56" stroke-width="5"><path d="M624 718 L620 756 M660 727 V758 M700 729 V758 M740 727 V758 M778 716 L782 756"/></g>
- <path d="M572 676 L612 752 H598 Z M828 664 L788 752 H802 Z" fill="#1F4F56"/>
- <path d="M566 672 C640 700 760 698 834 660 C770 716 636 722 566 672 Z" fill="#EFE3D0"/>
- <path d="M566 672 C636 722 770 716 834 660 L834 672 C772 734 632 740 566 684 Z" fill="#17424A"/>
  <!-- shoreline + water -->
  <rect x="-10" y="766" width="1044" height="14" rx="7" fill="#17424A"/>
  <rect x="0" y="780" width="1024" height="244" fill="url(#water)"/>
- <g opacity=".14" fill="#17424A"><path d="M394 780 L426 780 L418 990 L402 990 Z"/><path d="M584 780 H816 V816 C760 828 640 828 584 816 Z"/></g>
+ <g opacity=".14" fill="#17424A"><path d="M394 780 L426 780 L418 990 L402 990 Z"/></g>
+ <g clip-path="url(#wclip)"><g transform="translate(0 1552) scale(1 -1)" opacity=".13">${far}${mid}${near}</g></g>
  <g stroke="#FBF4E8" stroke-width="8" stroke-linecap="round" opacity=".85">
-  <path d="M70 830 H200 M420 818 H560 M640 836 H760 M880 826 H970 M120 980 H250 M450 990 H590 M760 984 H880"/>
- </g>
- <!-- Lions Gate Bridge -->
- <g fill="none" stroke-linecap="round">
-  <path d="M-10 880 Q110 852 238 760 M238 760 Q512 900 786 760 M786 760 Q914 852 1034 880" stroke="#D98B68" stroke-width="6"/>
-  <g stroke="#D98B68" stroke-width="2.6" opacity=".9">
-   ${Array.from({length:15},(_,i)=>{const x=270+i*34.5; const t=(x-238)/548; const y=760+4*140*t*(1-t)*0.5*2*0.5*2; return `<path d="M${x.toFixed(1)} ${(760+ (900-760)*2*t*(1-t)).toFixed(1)} V900"/>`;}).join('')}
-   ${Array.from({length:6},(_,i)=>{const x=20+i*34; return `<path d="M${x} ${(880-(x+10)/248*120+0).toFixed(1)} V900"/>`;}).join('')}
-   ${Array.from({length:6},(_,i)=>{const x=830+i*34; return `<path d="M${x} ${(760+(x-786)/248*120).toFixed(1)} V900"/>`;}).join('')}
-  </g>
- </g>
- <g fill="#17424A">
-  <rect x="-10" y="898" width="1044" height="13"/>
-  <rect x="226" y="752" width="9" height="160"/><rect x="241" y="752" width="9" height="160"/><rect x="226" y="770" width="24" height="7"/><rect x="226" y="820" width="24" height="7"/>
-  <rect x="774" y="752" width="9" height="160"/><rect x="789" y="752" width="9" height="160"/><rect x="774" y="770" width="24" height="7"/><rect x="774" y="820" width="24" height="7"/>
-  <rect x="222" y="911" width="32" height="40"/><rect x="770" y="911" width="32" height="40"/>
+  <path d="M70 830 H210 M470 846 H610 M690 826 H830 M880 870 H970 M120 900 H260 M560 920 H700 M240 966 H360 M760 958 H880 M470 990 H580"/>
  </g>
 </svg>`;
 fs.writeFileSync('icon.svg', svg);
