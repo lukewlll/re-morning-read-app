@@ -348,3 +348,11 @@ main { max-width: 640px; margin: 0 auto; }
 .typing i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 .ask-log[hidden] { display: none; }
+
+/* ---------- notifications offer ---------- */
+.push-card { cursor: default; padding: 14px 16px; margin-top: 14px; }
+.push-head { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15.5px; color: var(--accent); }
+.push-card p { margin: 6px 0 12px; color: var(--text2); font-size: 14px; line-height: 1.45; }
+.push-actions { display: flex; gap: 8px; }
+.push-actions .pill { margin: 0; padding: 9px 16px; }
+.card.form .pill.wide { margin: 4px 0 2px; }

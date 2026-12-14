@@ -18,6 +18,10 @@ const MORE = "__more";
 const CATCH = "__catchup";
 const CATCHUP_DAYS = 7;                // how far back Catch Up looks
 const CATCHUP_MAX = 25;
+const PUSH_KEY = "mr.push";             // this phone's notification subscription file, once turned on
+const PUSH_CARD_KEY = "mr.pushCard";    // the one-time "turn on notifications" card was dismissed
+// Public half of the Web Push (VAPID) key pair; the private half is a secret in the private repo.
+const VAPID_PUBLIC = "BCC89JjY5kGxS4mUN1JVLkVK03XV4naAssbN-egbjfNDsqZEV_JtYEL_Ij088jDL_0H0IQGZC8DZxO-YzQhs5eI";
 
 const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");
@@ -74,6 +78,7 @@ const ICONS = {
   check: "M5 12l5 5 9-10",
   alert: "M12 8v5M12 16.5h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
   send: "M12 19V5M6 11l6-6 6 6",
+  bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 };
 function icon(name, cls = "ico") {
@@ -237,6 +242,142 @@ async function putFile(path, body) {
     body: JSON.stringify(body),
   });
   return r.ok;
+}
+
+async function fileSha(path) {
+  const r = await fetch(`https://api.github.com/repos/${config.repo}/contents/${path}?ref=main`, {
+    headers: { Authorization: `Bearer ${config.token}`, Accept: "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-store" });
+  return r.ok ? (await r.json()).sha : null;
+}
+
+// ---------- notifications ----------
+// Turning them on subscribes this phone with Apple's push service and saves the subscription to
+// subscriptions/<id>.json in the private repo. After each morning run publishes, GitHub sends the
+// edition's headline to every saved subscription. iPhone allows this only for Home Screen apps.
+function pushSupported() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+function standalone() { return navigator.standalone === true || matchMedia("(display-mode: standalone)").matches; }
+function pushState() {
+  if (DEMO) return "demo";
+  if (!pushSupported()) return standalone() ? "unsupported" : "browser";
+  if (Notification.permission === "denied") return "blocked";
+  return localStorage.getItem(PUSH_KEY) && Notification.permission === "granted" ? "on" : "off";
+}
+function vapidKeyBytes() {
+  const s = VAPID_PUBLIC.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(s + "===".slice((s.length + 3) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function saveSubscription(sub) {
+  const j = sub.toJSON();
+  const path = `subscriptions/${(await sha256hex(j.endpoint)).slice(0, 24)}.json`;
+  const body = { message: "Notifications on for a phone",
+                 content: b64(JSON.stringify({ endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString() }, null, 1)) };
+  let ok = await putFile(path, body);
+  if (!ok) {                                   // already saved once: replace it
+    const sha = await fileSha(path);
+    if (sha) ok = await putFile(path, { ...body, sha });
+  }
+  if (ok) localStorage.setItem(PUSH_KEY, path);
+  return ok;
+}
+
+async function turnOnPush() {
+  const state = pushState();
+  if (state === "demo") { toast("Notifications work in the real app, not the demo"); return false; }
+  if (state === "browser") { toast("Open Morning Read from your Home Screen to turn these on"); return false; }
+  if (state === "unsupported") { toast("This iPhone needs iOS 16.4 or later for notifications"); return false; }
+  const perm = await Notification.requestPermission();      // must come straight from the tap
+  if (perm !== "granted") {
+    toast(perm === "denied" ? "Allow them in iPhone Settings › Notifications › Morning Read" : "Notifications not turned on");
+    return false;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) ||
+      await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyBytes() });
+    if (!(await saveSubscription(sub))) { toast("Couldn't save to GitHub. Check the key can write to the repo."); return false; }
+    reg.showNotification("Notifications are on", {
+      body: "Each weekday morning you'll get the top headline as soon as the edition is out.",
+      tag: "push-on", icon: "icons/icon-192.png?v=8" }).catch(() => {});
+    return true;
+  } catch (e) {
+    toast("Couldn't turn on notifications: " + (e && e.message ? e.message : e));
+    return false;
+  }
+}
+
+async function turnOffPush() {
+  const path = localStorage.getItem(PUSH_KEY);
+  localStorage.removeItem(PUSH_KEY);
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) await sub.unsubscribe();
+  } catch { /* already gone */ }
+  if (path && config) {
+    const sha = await fileSha(path).catch(() => null);
+    if (sha) await fetch(`https://api.github.com/repos/${config.repo}/contents/${path}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${config.token}`, Accept: "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Notifications off for a phone", sha }) }).catch(() => {});
+  }
+}
+
+// On open: if notifications are on but iOS replaced the subscription, save the new one.
+async function checkPush() {
+  if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+  if (pushState() !== "on" || !config) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidKeyBytes() });
+    const want = `subscriptions/${(await sha256hex(sub.endpoint)).slice(0, 24)}.json`;
+    if (want !== localStorage.getItem(PUSH_KEY)) await saveSubscription(sub);
+  } catch { /* try again next time */ }
+}
+
+function pushCard() {
+  // A one-time offer on the home feed, only where it can work (the Home Screen app).
+  if (pushState() !== "off" || !standalone() || localStorage.getItem(PUSH_CARD_KEY)) return null;
+  const card = h("div", { class: "card push-card" },
+    h("div", { class: "push-head" }, icon("bell", "ico tiny"), "Get the top headline each morning"),
+    h("p", {}, "A notification as soon as the edition is out, with its main story."),
+    h("div", { class: "push-actions" },
+      h("button", { class: "pill solid", onclick: async () => {
+        if (await turnOnPush()) { card.remove(); toast("Notifications on"); }
+      } }, "Turn on"),
+      h("button", { class: "pill", onclick: () => { localStorage.setItem(PUSH_CARD_KEY, "1"); card.remove(); } }, "Not now")));
+  return card;
+}
+
+function pushSettings() {
+  const state = pushState();
+  const text = {
+    on: "Each weekday morning you get the top headline as soon as the edition is out.",
+    off: "Get a notification with the top headline as soon as each edition is out.",
+    blocked: "Turned off for Morning Read in iPhone Settings › Notifications. Turn them on there first.",
+    browser: "Open Morning Read from your Home Screen to turn these on.",
+    unsupported: "This iPhone needs iOS 16.4 or later for notifications.",
+    demo: "Notifications work in the real app, not the demo.",
+  }[state];
+  const box = h("div", { class: "card form" },
+    h("div", { class: "kv" }, h("span", {}, "Notifications"), h("span", {}, state === "on" ? "On" : "Off")),
+    h("p", { class: "small" }, text));
+  if (state === "on" || state === "off") {
+    box.append(h("button", { class: "pill wide" + (state === "off" ? " solid" : ""), onclick: async () => {
+      if (state === "on") { await turnOffPush(); toast("Notifications off"); }
+      else if (await turnOnPush()) toast("Notifications on");
+      showSettings();
+    } }, state === "on" ? "Turn off notifications" : "Turn on notifications"));
+  }
+  return box;
 }
 
 // ---------- ask Claude about an article ----------
@@ -513,6 +654,8 @@ function runAlert(d, day) {
 function todayFeed(d, feed) {
   const alert = runAlert(d, currentDay);
   if (alert) feed.append(alert);
+  const offer = pushCard();
+  if (offer) feed.append(offer);
   const top = topIds(d);
   const byId = Object.fromEntries(allStories(d).map((s) => [s.story_id, s]));
   feed.append(heading("Top Stories", { accent: true }));
@@ -857,6 +1000,7 @@ function showSettings() {
       h("div", { class: "kv" }, h("span", {}, "Repo"), h("span", {}, config ? config.repo : "(demo)")),
       config ? h("div", { class: "kv" }, h("span", {}, "Key"), h("span", {}, masked)) : null),
     h("button", { class: "pill wide solid", onclick: () => start(currentDay) }, "Back to the news"),
+    pushSettings(),
     config ? h("button", { class: "pill wide", onclick: () => {
       navigator.clipboard.writeText(config.token).then(() => toast("Key copied"), () => toast("Couldn't copy. Use Replace key instead."));
     } }, "Copy key") : null,
@@ -939,7 +1083,7 @@ async function refresh() {
 // Refresh when reopened after a while (the app stays in memory on iPhone).
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) pollAnswers();
+  if (!document.hidden) { pollAnswers(); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); }
   if (document.hidden) hiddenAt = Date.now();
   else if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000 && (config || DEMO) && !readerOpen) refresh();
 });
@@ -947,4 +1091,8 @@ document.addEventListener("visibilitychange", () => {
 if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (DEMO) document.body.classList.add("demo");
 history.replaceState(null, "");
-start().then(() => pollAnswers());
+start().then(() => { pollAnswers(); checkPush(); });
+// Tapping a notification while the app is open: show the new edition.
+if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "edition" && !readerOpen) refresh();
+});
