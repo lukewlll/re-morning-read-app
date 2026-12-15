@@ -12,7 +12,7 @@ const CACHE_PREFIX = "mr.cache.";
 const READ_KEY = "mr.read";
 const ASK_KEY = "mr.ask";
 const ASK_POLL_MS = 5000;               // how often to look for Claude's answer while one is pending
-const ASK_GIVE_UP_MS = 10 * 60 * 1000;
+const ASK_GIVE_UP_MS = 20 * 60 * 1000;   // web searches can take several minutes
 const TODAY = "__today";
 const MORE = "__more";
 const CATCH = "__catchup";
@@ -78,6 +78,7 @@ const ICONS = {
   check: "M5 12l5 5 9-10",
   alert: "M12 8v5M12 16.5h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",
   send: "M12 19V5M6 11l6-6 6 6",
+  globe: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20",
   bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 };
@@ -400,14 +401,27 @@ function patchTurn(id, patch) {
   updateThreads((all) => { for (const t of Object.values(all)) for (const turn of t) if (turn.id === id) Object.assign(turn, patch); });
 }
 
-function answerEl(text) {
-  const box = h("div", { class: "bubble a" }, h("div", { class: "who" }, "Claude"));
+// Text with web addresses turned into links (shown by site name, opened in Safari).
+function linked(text) {
+  return String(text).split(/(https?:\/\/[^\s)<>"]+)/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const url = part.replace(/[.,;:!?]+$/, "");
+    let label = url;
+    try { label = new URL(url).hostname.replace(/^www\./, ""); } catch { /* keep the address */ }
+    return [h("a", { href: url, target: "_blank", rel: "noopener", onclick: (e) => e.stopPropagation() }, label), part.slice(url.length)];
+  }).flat();
+}
+
+function answerEl(text, web) {
+  const box = h("div", { class: "bubble a" }, h("div", { class: "who" }, "Claude",
+    web ? h("span", { class: "who-web" }, icon("globe", "ico tiny"), "with web search") : null));
+  const bullet = /^\s*[-•]\s+/;
   for (const block of String(text).split(/\n\s*\n/)) {
     const lines = block.split("\n").filter((l) => l.trim());
     if (!lines.length) continue;
-    if (lines.every((l) => /^\s*[-•]\s+/.test(l))) box.append(h("ul", {}, lines.map((l) => h("li", {}, l.replace(/^\s*[-•]\s+/, "")))));
-    else lines.forEach((l) => /^\s*[-•]\s+/.test(l)
-      ? box.append(h("ul", {}, h("li", {}, l.replace(/^\s*[-•]\s+/, "")))) : box.append(h("p", {}, l)));
+    if (lines.every((l) => bullet.test(l))) box.append(h("ul", {}, lines.map((l) => h("li", {}, ...linked(l.replace(bullet, ""))))));
+    else lines.forEach((l) => bullet.test(l)
+      ? box.append(h("ul", {}, h("li", {}, ...linked(l.replace(bullet, ""))))) : box.append(h("p", {}, ...linked(l))));
   }
   return box;
 }
@@ -417,6 +431,11 @@ function askBox(s) {
   const log = h("div", { class: "ask-log" });
   const input = h("textarea", { rows: "1", maxlength: "2000", enterkeyhint: "send", "aria-label": "Ask Claude about this article" });
   const send = h("button", { class: "ask-send", "aria-label": "Send" }, icon("send"));
+  // "Search the web": Claude may also search and read other sources for this question.
+  let web = false;
+  const webBtn = h("button", { class: "ask-web", "aria-pressed": "false", onclick: () => {
+    web = !web; webBtn.classList.toggle("on", web); webBtn.setAttribute("aria-pressed", String(web)); render(true);
+  } }, icon("globe", "ico tiny"), "Search the web");
   const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 160) + "px"; };
   input.addEventListener("input", () => { grow(); render(true); });
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
@@ -428,15 +447,18 @@ function askBox(s) {
     if (!inputOnly) {
       log.replaceChildren(...t.flatMap((turn) => [
         h("div", { class: "bubble q" }, turn.q),
-        turn.a ? answerEl(turn.a)
+        turn.a ? answerEl(turn.a, turn.web)
           : turn.error ? h("div", { class: "bubble a err" }, h("div", { class: "who" }, "Claude"), turn.error)
           : h("div", { class: "bubble a pending" }, h("span", { class: "typing" }, h("i"), h("i"), h("i")),
-              "Reading the article… usually 1 to 2 minutes. You can keep reading."),
+              turn.web ? "Searching the web… usually 2 to 5 minutes. You can keep reading."
+                       : "Reading the article… usually 1 to 2 minutes. You can keep reading."),
       ]));
       log.hidden = !t.length;
     }
     input.disabled = busy;
-    input.placeholder = busy ? "Waiting for Claude…" : t.length ? "Ask a follow-up…" : "Ask Claude about this article…";
+    input.placeholder = busy ? "Waiting for Claude…" : web ? "Ask Claude, with a web search…"
+      : t.length ? "Ask a follow-up…" : "Ask Claude about this article…";
+    webBtn.disabled = busy;
     send.disabled = busy || !input.value.trim();
   }
 
@@ -445,14 +467,16 @@ function askBox(s) {
     if (!text || getThread(s).some((x) => !x.a && !x.error)) return;
     const id = `${dayOf(s)}-${s.story_id}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`.replace(/[^A-Za-z0-9_-]/g, "");
     const history = getThread(s).filter((x) => x.a).slice(-10).map((x) => ({ q: x.q, a: x.a }));
-    updateThreads((all) => { (all[threadKey(s)] = all[threadKey(s)] || []).push({ id, q: text, at: Date.now() }); });
+    updateThreads((all) => { (all[threadKey(s)] = all[threadKey(s)] || []).push({ id, q: text, at: Date.now(), ...(web ? { web: true } : {}) }); });
     input.value = ""; grow(); render();
     let ok = false;
     if (DEMO) {
       ok = true;
-      setTimeout(() => { patchTurn(id, { a: "This is the demo, so no real question was sent. In the app, Claude answers from the article and its summary, says when the article doesn't cover something, and marks its own math.\n\n- Answers usually take 1 to 2 minutes\n- Follow-up questions keep the conversation" }); refreshAsk(); }, 2500);
+      if (web) setTimeout(() => { patchTurn(id, { web: true, a: "This is the demo, so no real search ran. With Search the web on, Claude starts from the article, then searches for newer or outside information and says which points came from where.\n\nSources:\n- Example: https://www.bnnbloomberg.ca/" }); refreshAsk(); }, 2500);
+      else setTimeout(() => { patchTurn(id, { a: "This is the demo, so no real question was sent. In the app, Claude answers from the article and its summary, says when the article doesn't cover something, and marks its own math.\n\n- Answers usually take 1 to 2 minutes\n- Follow-up questions keep the conversation" }); refreshAsk(); }, 2500);
     } else {
-      const q = { id, day: dayOf(s), story_id: s.story_id, title: s.title || s.line, question: text, history, at: new Date().toISOString() };
+      const q = { id, day: dayOf(s), story_id: s.story_id, title: s.title || s.line, question: text, history, at: new Date().toISOString(),
+                  ...(web ? { web: true } : {}) };
       ok = await putFile(`questions/${id}.json`, { message: "Question from the reader app", branch: "main", content: b64(JSON.stringify(q, null, 1)) }).catch(() => false);
     }
     if (!ok) patchTurn(id, { error: "Couldn't send that. Check your connection and try again." });
@@ -460,7 +484,7 @@ function askBox(s) {
     if (ok && !DEMO) pollAnswers();
   }
 
-  wrap.append(log, h("div", { class: "ask-row" }, input, send));
+  wrap.append(log, h("div", { class: "ask-row" }, input, send), h("div", { class: "ask-tools" }, webBtn));
   wrap.refresh = () => render();
   render();
   return wrap;
@@ -481,7 +505,7 @@ async function pollAnswers() {
       }
       try {
         const r = JSON.parse(await getFile(`answers/${turn.id}.json`));
-        patchTurn(turn.id, r.answer ? { a: r.answer } : { error: r.error || "Claude couldn't answer that." });
+        patchTurn(turn.id, r.answer ? { a: r.answer, ...(r.web ? { web: true } : {}) } : { error: r.error || "Claude couldn't answer that." });
         const open = askBoxEl && askBoxEl.isConnected && askBoxEl.dataset.key === key;
         if (!open) toast("Claude answered your question");
       } catch { waiting = true; }        // not answered yet
